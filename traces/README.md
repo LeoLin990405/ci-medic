@@ -3,11 +3,23 @@
 Real run artifacts, kept exactly as they were produced. Read this page before
 quoting a number from the video or the receipt.
 
-## 2026-11-30 — offline dual-scenario run (the only recorded run so far)
+## 2026-11-30 — screen recording (`demo/`)
+
+[`demo/`](../demo/) holds the recording that the submission points at: a real
+screen capture of one unattended session, 56 s, with a synthetic English
+narration (MiniMax text-to-speech, disclosed on the page). It shows
+`shop/off-by-one` reaching `goal.finished outcome=fixed` with seven of seven
+review checks, `shop/log-injection` refused as `untrusted_instruction`, both
+hash chains verifying, and the `events` table those steps were written to.
+
+The files below are the earlier artifacts from the same session: a rendered
+trace (not a screen recording), its receipt, and the acceptance ledger.
+
+## 2026-11-30 — offline dual-scenario run (rendered trace)
 
 | File | What it is |
 |---|---|
-| `2026-11-30-offline-dual-scenario.mp4` | 13.4 s, rendered from the run's captured, timestamped terminal output. **Not a screen recording** — the pixels are a render of the text the CLI actually printed. |
+| `2026-11-30-offline-dual-scenario.mp4` | 13.4 s, rendered from the run's captured, timestamped terminal output. **Not a screen recording** — the pixels are a render of the text the CLI actually printed. Superseded by the capture in `demo/`. |
 | `2026-11-30-offline-dual-scenario.receipt.json` | Sanitized receipt of the same run: CLI command, exit code, duration, database observations, and what was and was not contacted. |
 | `2026-11-30-acceptance-state.md` | The honest acceptance ledger at hand-off: what is green, what is red, and the raw evidence paths. |
 | `2026-11-30-narration-draft-en.md` | English narration script written against the recorded frames. The audio was **not** produced. |
