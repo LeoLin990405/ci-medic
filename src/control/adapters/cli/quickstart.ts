@@ -64,6 +64,7 @@ const HOST_ALLOWED_EXACT_ENV_KEYS = new Set<string>([
   "DATABASE_URL",
   "ANTHROPIC_API_KEY",
   "OPENAI_API_KEY",
+  "DEEPSEEK_API_KEY",
 ]);
 
 function isAllowedHostEnvKey(key: string): boolean {

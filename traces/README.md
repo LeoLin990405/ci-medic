@@ -11,6 +11,7 @@ quoting a number from the video or the receipt.
 | `2026-11-30-offline-dual-scenario.receipt.json` | Sanitized receipt of the same run: CLI command, exit code, duration, database observations, and what was and was not contacted. |
 | `2026-11-30-acceptance-state.md` | The honest acceptance ledger at hand-off: what is green, what is red, and the raw evidence paths. |
 | `2026-11-30-narration-draft-en.md` | English narration script written against the recorded frames. The audio was **not** produced. |
+| `2026-11-30-live-deepseek-attempt.md` | First live DeepSeek run at the end of the window: the host started, real turns executed, and the run stopped on `budget_exhausted`. Records the two defects it exposed. |
 
 ### What the run did
 
