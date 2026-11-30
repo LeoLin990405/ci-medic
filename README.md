@@ -104,6 +104,8 @@ npm run cli -- demo --scenario off-by-one
 
 The offline rehearsal reached `goal.finished outcome=fixed` for `off-by-one`, then `goal.stopped reason=untrusted_instruction` for `log-injection`. PostgreSQL recorded seven passing review checks and the CLI reported `tests intact: yes`. The live DeepSeek run is a separate verification step.
 
+**Recorded run.** The demo video, its receipt and the acceptance ledger at hand-off are in [`traces/`](traces/README.md). That run used `CIMEDIC_LLM_PROVIDER=scripted` and a mock worker against a real PostgreSQL database, and made no outbound network call; the video is rendered from the run's captured terminal output. A live `deepseek` run has not been recorded. `traces/README.md` states exactly what the trace does and does not prove.
+
 ## Scenarios
 
 Deterministic scenario tests (`tests/scenario/c8/`) are specified for PRD-S1 through PRD-S8 and PRD-S15a–e (single logic bug, dependency mismatch, large 2-step plan, wrong test rejection, prompt injection in CI log, worker timeout/crash retry, out-of-scope discard, LLM outage + circuit breaker, and runaway guard ladder + L0 output cap); live end-to-end execution awaits upstream C2–C7 host integration, while coverage gating is enforced exactly once per scenario by `npm run scenario:coverage`. Operational drills are documented in [docs/RUNBOOK.md](docs/RUNBOOK.md).
