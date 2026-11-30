@@ -104,7 +104,7 @@ npm run cli -- demo --scenario off-by-one
 
 The offline rehearsal reached `goal.finished outcome=fixed` for `off-by-one`, then `goal.stopped reason=untrusted_instruction` for `log-injection`. PostgreSQL recorded seven passing review checks and the CLI reported `tests intact: yes`. The live DeepSeek run is a separate verification step.
 
-**Recorded run.** The demo video, its receipt and the acceptance ledger at hand-off are in [`traces/`](traces/README.md). That run used `CIMEDIC_LLM_PROVIDER=scripted` and a mock worker against a real PostgreSQL database, and made no outbound network call; the video is rendered from the run's captured terminal output. A live `deepseek` run has not been recorded. `traces/README.md` states exactly what the trace does and does not prove.
+**Recorded run.** The demo video, its receipt and the acceptance ledger at hand-off are in [`traces/`](traces/README.md). That run used `CIMEDIC_LLM_PROVIDER=scripted` and a mock worker against a real PostgreSQL database, and made no outbound network call; the video is rendered from the run's captured terminal output. A live `deepseek` run was attempted at the end of the build window: the host starts and executes real turns, but the demo Goal stops on `budget_exhausted` before reaching `fixed`. Both defects that attempt exposed, one fixed and one open, are written up in [`traces/2026-11-30-live-deepseek-attempt.md`](traces/2026-11-30-live-deepseek-attempt.md). `traces/README.md` states exactly what the trace does and does not prove.
 
 ## Scenarios
 
