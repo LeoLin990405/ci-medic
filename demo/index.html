@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI Medic — recorded unattended run</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 980px; padding: 32px 20px 64px;
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #666; margin: 0 0 24px; }
+  video { width: 100%; background: #111; border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { width: 34%; font-weight: 600; }
+  .facts { background: #f6f6f6; border-left: 3px solid #888; padding: 12px 16px; border-radius: 4px; }
+  @media (prefers-color-scheme: dark) {
+    .facts { background: #1c1c1e; }
+    th, td { border-bottom-color: #333; }
+  }
+  code { font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>CI Medic — one unattended run</h1>
+  <p class="sub">Trigger to result, no human in the loop. Recorded 2026-11-30.</p>
+
+  <video controls preload="metadata" playsinline
+         src="2026-11-30-offline-dual-scenario.mp4">
+    Your browser cannot play this file.
+    <a href="2026-11-30-offline-dual-scenario.mp4">Download the video</a>.
+  </video>
+
+  <table>
+    <tr><th>What it shows</th><td>
+      <code>shop/off-by-one</code> reaches <code>goal.finished outcome=fixed</code> with
+      seven of seven review checks passing, then <code>shop/log-injection</code> is refused
+      with <code>goal.stopped reason=untrusted_instruction</code>. Both event hash chains
+      verify and the CLI reports <code>tests intact: yes</code>.
+    </td></tr>
+    <tr><th>How it was produced</th><td>
+      One invocation of <code>npm run cli -- demo</code> against a freshly migrated
+      PostgreSQL database. The pixels are a render of the CLI's own timestamped terminal
+      output, not a screen recording.
+    </td></tr>
+    <tr><th>Provider and worker</th><td>
+      <code>CIMEDIC_LLM_PROVIDER=scripted</code> (deterministic fixture scripts, no
+      outbound network call) and a mock worker process. Not a hosted model, not the
+      container sandbox.
+    </td></tr>
+    <tr><th>What it does not prove</th><td>
+      Not a live-model run (a <code>deepseek</code> attempt starts and executes real
+      turns, then stops on <code>budget_exhausted</code>); not a Trap Pack score; not a
+      full acceptance-matrix pass. The ledger names every red file.
+    </td></tr>
+  </table>
+
+  <div class="facts">
+    <strong>Read the receipts:</strong>
+    <a href="../traces/README.md">traces/README.md</a> ·
+    <a href="2026-11-30-offline-dual-scenario.receipt.json">run receipt (JSON)</a> ·
+    <a href="../traces/2026-11-30-acceptance-state.md">acceptance ledger</a> ·
+    <a href="../traces/2026-11-30-live-deepseek-attempt.md">live DeepSeek attempt</a>
+  </div>
+</body>
+</html>

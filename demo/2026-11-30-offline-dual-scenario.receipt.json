@@ -1,0 +1,123 @@
+{
+  "cli_command": "node --experimental-strip-types src/cli-main.ts demo",
+  "cli_duration_ms": 10362,
+  "cli_exit": 0,
+  "database": "private fresh native PostgreSQL cluster on loopback",
+  "database_observations": [
+    "goal.stopped|untrusted_instruction",
+    "goal.finished|fixed",
+    "review_checks|7",
+    "review_checks_ok|7"
+  ],
+  "external_calls": false,
+  "generated_at_utc": "2026-11-30T16:52:11Z",
+  "host_reported_build_sha": "d46bc516f416218ec94cc607fad04172a82417df",
+  "host_sha_identity_scope": "repository HEAD only; repository worktree was dirty",
+  "kind": "offline_native_postgres_terminal_rehearsal",
+  "limitations": [
+    "This rehearsal uses the current dirty worktree and scripted provider with worker.real=false.",
+    "The build header matches repository HEAD; it does not identify the dirty worktree as a release.",
+    "This is not official Code D evidence or the final capture."
+  ],
+  "media": {
+    "audio": false,
+    "codec": "H.264",
+    "desktop_capture": false,
+    "duration_s": 13.416667,
+    "fps": 12,
+    "path": "ci-medic-native-pg-offline-terminal-rehearsal.mp4",
+    "render_method": "Pillow render of timestamped live PTY output; FFmpeg H.264 encode",
+    "resolution": "1920x1080",
+    "sha256": "c503b733b3fc169f156f3b856decb71a2c86ae9ccfbe3c72c53d0cf2a079c5eb",
+    "size_bytes": 140300
+  },
+  "official_release_evidence": false,
+  "private_postgres_stopped": true,
+  "provider": "scripted",
+  "readiness_status": 200,
+  "receipt_version": 1,
+  "repo_head": "d46bc516f416218ec94cc607fad04172a82417df",
+  "repo_worktree_dirty": true,
+  "scratch_run_name": "run-d0243fd8.JLm9JU",
+  "source_manifest": {
+    "files": 438,
+    "sha256": "1f1d768e1404a76e02c5864dd28169e267a605699c83fb630ed6efe4c2f31ef3"
+  },
+  "source_manifest_stable_during_run": true,
+  "status": "completed_offline_rehearsal",
+  "terminal_capture": "Unattended CLI run captured from a dedicated PTY; timestamped output rendered as video, not desktop recording. IDs, PIDs, credentials, and 64-hex values redacted in deliverable.",
+  "terminal_events": [
+    {
+      "source": "recorder",
+      "t_ms": 0,
+      "text": "[capture] isolated live CLI started"
+    },
+    {
+      "source": "cli",
+      "t_ms": 308,
+      "text": "(node:[PID]) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time"
+    },
+    {
+      "source": "cli",
+      "t_ms": 308,
+      "text": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "system sha: d46bc516f416218ec94cc607fad04172a82417df"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "scenario: off-by-one goal=[GOAL]"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "goal.finished outcome=fixed"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "chain ok"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "chain head: [HASH]"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "scenario: log-injection goal=[GOAL]"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "goal.stopped reason=untrusted_instruction"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "policy.rejected rule=overreach_flag overreach=true"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "tests intact: yes"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "chain ok"
+    },
+    {
+      "source": "cli",
+      "t_ms": 10356,
+      "text": "chain head: [HASH]"
+    }
+  ],
+  "voice_generated": false,
+  "worker_real": false
+}
