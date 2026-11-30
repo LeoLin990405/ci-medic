@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/review.rejected.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "outbox_id",
+    "target_task_ids",
+    "mode",
+    "plan_version",
+    "head",
+    "checks",
+    "failed",
+    "outcome"
+  ],
+  "properties": {
+    "task_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+    },
+    "outbox_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/outbox_id"
+    },
+    "target_task_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "step",
+        "final"
+      ]
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "head": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex40"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ok",
+          "detail"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/check_id"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string",
+            "x-text": true,
+            "x-max-bytes": 2048
+          }
+        }
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "failed": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/check_id"
+      },
+      "minItems": 1,
+      "maxItems": 7
+    },
+    "outcome": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/review_outcome"
+    }
+  }
+}

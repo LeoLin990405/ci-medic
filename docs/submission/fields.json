@@ -1,0 +1,13 @@
+{
+  "fields": [
+    "project_name",
+    "track",
+    "one_line_description",
+    "repository_url",
+    "license",
+    "quickstart_summary",
+    "safety_and_architecture_summary",
+    "demo_video_reference",
+    "known_limitations"
+  ]
+}

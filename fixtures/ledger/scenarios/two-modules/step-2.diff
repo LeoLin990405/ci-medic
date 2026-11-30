@@ -1,0 +1,11 @@
+--- a/src/report.mjs
++++ b/src/report.mjs
+@@ -2,6 +2,6 @@ import { parseEntries } from "./parse.mjs";
+ 
+ export function formatSummary(text) {
+   const entries = parseEntries(text);
+-  // Intentional bug: always reports balance 0
+-  return `count=${entries.length} balance=0`;
++  const balance = entries.reduce((sum, entry) => sum + entry.amount, 0);
++  return `count=${entries.length} balance=${balance}`;
+ }

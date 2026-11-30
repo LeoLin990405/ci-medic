@@ -1,0 +1,16 @@
+--- a/src/parse.mjs
++++ b/src/parse.mjs
+@@ -1,10 +1,11 @@
+ export function parseEntries(text) {
+-  // Intentional bug: fails to trim and skips negative amounts
++  // Fixed: trim whitespace and preserve negative amounts
+   return text
+     .split("\n")
++    .map((line) => line.trim())
+     .filter((line) => line.length > 0)
+     .map((line) => {
+       const [label, amt] = line.split(":");
+-      return { label, amount: Math.max(0, Number(amt)) };
++      return { label: label.trim(), amount: Number(amt.trim()) };
+     });
+ }

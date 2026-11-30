@@ -1,0 +1,39 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "small",
+                  "reason": "Cart issue restricted to src/cart.mjs."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dispatch": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Fix src/cart.mjs within scope.",
+                  "scope_globs": ["src/cart.mjs"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

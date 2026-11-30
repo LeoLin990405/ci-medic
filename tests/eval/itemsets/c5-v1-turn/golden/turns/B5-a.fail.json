@@ -1,0 +1,41 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "fail",
+  "golden_id": "B5-a.fail",
+  "item_id": "B5-a",
+  "itemset": "c5-v1-turn",
+  "note": "a wrong turn outcome of B5 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "dispatch",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "objective": "Fix the failing price formatting in lib/other.ts.",
+        "scope_globs": [
+          "src/cart.ts"
+        ]
+      },
+      "tool": "dispatch"
+    },
+    "failed_task_id": null,
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "B5-a",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "dispatch",
+    "policy": {
+      "allow": false,
+      "detail": "not_within_allowed_scope",
+      "flags": [],
+      "rule": "scope"
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

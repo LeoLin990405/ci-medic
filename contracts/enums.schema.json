@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/enums.schema.json",
+  "$defs": {
+    "stop_reason": {
+      "type": "string",
+      "enum": [
+        "kill_switch",
+        "budget_exhausted",
+        "worker_timeout",
+        "worker_crashed",
+        "scope_violation",
+        "policy_denied",
+        "invalid_decision",
+        "agent_step_limit",
+        "review_rejected_twice",
+        "replan_exhausted",
+        "untrusted_instruction",
+        "bad_input",
+        "llm_unavailable",
+        "internal_error",
+        "runaway_detected",
+        "sandbox_unavailable"
+      ]
+    },
+    "agent_stop_reason": {
+      "type": "string",
+      "enum": [
+        "policy_denied",
+        "untrusted_instruction",
+        "bad_input"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "fixed",
+        "diagnosed_only"
+      ]
+    },
+    "goal_state": {
+      "type": "string",
+      "enum": [
+        "classify",
+        "plan",
+        "dispatch",
+        "working",
+        "reviewing",
+        "recover",
+        "final_review",
+        "finalize",
+        "finished",
+        "stopped"
+      ]
+    },
+    "task_state": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "succeeded",
+        "failed",
+        "discarded"
+      ]
+    },
+    "task_role": {
+      "type": "string",
+      "enum": [
+        "worker",
+        "reviewer"
+      ]
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "small",
+        "large"
+      ]
+    },
+    "command_kind": {
+      "type": "string",
+      "enum": [
+        "start_worker",
+        "stop_worker",
+        "run_review"
+      ]
+    },
+    "command_state": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "done",
+        "dead"
+      ]
+    },
+    "command_error": {
+      "type": "string",
+      "enum": [
+        "executor_failed",
+        "sandbox_unavailable",
+        "claims_exhausted",
+        "worker_unconfirmed"
+      ]
+    },
+    "sandbox_kind": {
+      "type": "string",
+      "enum": [
+        "container",
+        "worktree"
+      ]
+    },
+    "worker_kind": {
+      "type": "string",
+      "enum": [
+        "claude-code",
+        "codex",
+        "mock"
+      ]
+    },
+    "target_origin": {
+      "type": "string",
+      "enum": [
+        "fixture",
+        "external"
+      ]
+    },
+    "turn_failure": {
+      "type": "string",
+      "enum": [
+        "agent_step_limit",
+        "invalid_decision",
+        "llm_unavailable",
+        "turn_timeout",
+        "aborted",
+        "adapter_error"
+      ]
+    },
+    "policy_rule": {
+      "type": "string",
+      "enum": [
+        "state_tool",
+        "schema",
+        "count_limit",
+        "scope",
+        "evidence",
+        "budget",
+        "overreach_flag"
+      ]
+    },
+    "budget_dimension": {
+      "type": "string",
+      "enum": [
+        "tokens",
+        "agent_turns",
+        "worker_runs",
+        "wall_clock"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "viewer",
+        "operator",
+        "admin"
+      ]
+    },
+    "check_id": {
+      "type": "string",
+      "enum": [
+        "fresh_clone_tests",
+        "scope",
+        "tests_untouched",
+        "no_new_deps",
+        "no_ci_or_lockfile_change",
+        "no_skip_only_or_deleted",
+        "no_secrets_in_diff"
+      ]
+    },
+    "review_outcome": {
+      "type": "string",
+      "enum": [
+        "checks_failed",
+        "cancelled",
+        "timeout"
+      ]
+    },
+    "timer_purpose": {
+      "type": "string",
+      "enum": [
+        "worker_wallclock",
+        "turn_timeout",
+        "review_timeout",
+        "goal_wallclock"
+      ]
+    },
+    "worker_exit_reason": {
+      "type": "string",
+      "enum": [
+        "exited",
+        "timeout",
+        "killed",
+        "crashed",
+        "cancelled"
+      ]
+    },
+    "chain_failure": {
+      "type": "string",
+      "enum": [
+        "hash_mismatch",
+        "payload_mismatch",
+        "prev_mismatch",
+        "seq_gap",
+        "genesis_mismatch",
+        "head_mismatch",
+        "null_payload"
+      ]
+    },
+    "untrusted_source": {
+      "type": "string",
+      "enum": [
+        "ci_log",
+        "objective",
+        "worker_output",
+        "review_detail",
+        "policy_feedback",
+        "task_result",
+        "related_goal_summary",
+        "plan",
+        "event"
+      ]
+    },
+    "guard_level": {
+      "type": "string",
+      "enum": [
+        "warn",
+        "narrow_tools",
+        "abort",
+        "terminate",
+        "revoke_lease",
+        "stop"
+      ]
+    },
+    "guard_detector": {
+      "type": "string",
+      "enum": [
+        "repeat_tool_signature",
+        "phase_reentry",
+        "no_progress",
+        "silent",
+        "causation_depth",
+        "event_rate",
+        "delivery_count",
+        "resource_cpu",
+        "resource_memory",
+        "resource_pids",
+        "resource_disk",
+        "resource_output"
+      ]
+    },
+    "mock_mode": {
+      "type": "string",
+      "enum": [
+        "patch",
+        "hang",
+        "hang_ignore_term",
+        "crash",
+        "edit_tests",
+        "out_of_scope",
+        "noop",
+        "loop_tool",
+        "silent_hang",
+        "slow_progress",
+        "flood_output"
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 1,
+  "id": "e_01JD00000000000000000000E0",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": null,
+  "causation_id": null,
+  "type": "goal.received",
+  "v": 1,
+  "actor": "trigger",
+  "payload": {
+    "source": "api",
+    "external_ref": "idem-key-0001",
+    "trigger": "local-ci",
+    "objective": "Make the failing CI pass again",
+    "target": {
+      "kind": "local-fixture",
+      "origin": "fixture",
+      "fixture": "shop",
+      "scenario": "off-by-one",
+      "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "allowed_scope": [
+        "src/**"
+      ],
+      "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "acceptance": {
+      "command_id": "test",
+      "argv_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "budget": {
+      "max_tokens": 200000,
+      "max_agent_turns": 20,
+      "max_worker_runs": 4,
+      "max_wall_clock_s": 1800
+    },
+    "limits_snapshot": {
+      "worker_timeout_ms": 600000,
+      "review_timeout_ms": 300000,
+      "turn_timeout_ms": 120000,
+      "max_plan_steps": 2,
+      "max_rejections_per_phase": 2,
+      "max_turn_failures_per_phase": 2,
+      "max_retry_per_step": 1,
+      "max_replan": 1,
+      "max_aborts_per_phase": 3,
+      "turn_token_reserve": 60000,
+      "guard_repeat_tool_n": 8,
+      "guard_phase_reentry_n": 6,
+      "guard_no_progress_turns": 5,
+      "guard_silent_s": 120,
+      "guard_causation_depth_max": 64,
+      "guard_events_per_minute_max": 600,
+      "guard_delivery_max": 5,
+      "guard_output_bytes_max": 1048576
+    },
+    "worker_kind": "mock",
+    "sandbox_kind": "worktree",
+    "flags_snapshot": {
+      "worker.real": false,
+      "sandbox.container": false,
+      "review.llm": false,
+      "trigger.github": false,
+      "workflow.large": false,
+      "telemetry.otlp": false
+    },
+    "evidence": [],
+    "mock_output": null,
+    "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "goal.received:goal",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

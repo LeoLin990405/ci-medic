@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/testing/script.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "script_version",
+    "phases"
+  ],
+  "properties": {
+    "script_version": {
+      "const": 1
+    },
+    "provider_down": {
+      "type": "boolean"
+    },
+    "phases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "classify": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "dispatch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "working": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "reviewing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "recover": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "final_review": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "finalize": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "finished": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "stopped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Step"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "minItems": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tool_calls"
+          ],
+          "properties": {
+            "tool_calls": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "arguments"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{1,32}$"
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "x-text": true,
+              "x-max-bytes": 4000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attempts"
+          ],
+          "properties": {
+            "attempts": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "error"
+                    ],
+                    "properties": {
+                      "error": {
+                        "type": "string",
+                        "enum": [
+                          "http_429",
+                          "http_500",
+                          "http_503",
+                          "http_401",
+                          "timeout",
+                          "connection"
+                        ]
+                      },
+                      "delay_ms": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600000
+                      },
+                      "usage": {
+                        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/script_usage"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "tool_calls"
+                    ],
+                    "properties": {
+                      "tool_calls": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "name",
+                            "arguments"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "pattern": "^[a-z_]{1,32}$"
+                            },
+                            "arguments": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          }
+                        },
+                        "minItems": 1,
+                        "maxItems": 4
+                      },
+                      "delay_ms": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600000
+                      },
+                      "usage": {
+                        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/script_usage"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "text": {
+                        "$ref": "#/$defs/Step/oneOf/1/properties/text"
+                      },
+                      "delay_ms": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600000
+                      },
+                      "usage": {
+                        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/script_usage"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "delay_ms",
+                      "then"
+                    ],
+                    "properties": {
+                      "delay_ms": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600000
+                      },
+                      "then": {
+                        "$ref": "#/$defs/Step"
+                      },
+                      "usage": {
+                        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/script_usage"
+                      }
+                    }
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "delay_ms",
+            "then"
+          ],
+          "properties": {
+            "delay_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "then": {
+              "$ref": "#/$defs/Step"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

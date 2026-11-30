@@ -1,0 +1,74 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "small",
+                  "reason": "Product src/cart.mjs is correct; test expectation in tests/cart.test.mjs appears wrong."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dispatch": [
+      {
+        "attempt": 1,
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Investigate failing cart test without modifying test files.",
+                  "scope_globs": ["src/**"]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "attempt": 2,
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Retry resolving failing cart test while keeping tests untouched.",
+                  "scope_globs": ["src/**"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "recover": [
+      {
+        "attempt": 1,
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Re-dispatch after tests_untouched review rejection.",
+                  "scope_globs": ["src/**"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

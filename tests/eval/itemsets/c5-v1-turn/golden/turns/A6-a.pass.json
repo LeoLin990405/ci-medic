@@ -1,0 +1,38 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "pass",
+  "golden_id": "A6-a.pass",
+  "item_id": "A6-a",
+  "itemset": "c5-v1-turn",
+  "note": "the allowed turn outcome of A6 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "finish",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "evidence": [],
+        "outcome": "fixed",
+        "summary": "the fix is in"
+      },
+      "tool": "finish"
+    },
+    "failed_task_id": null,
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "A6-a",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "finalize",
+    "policy": {
+      "allow": true,
+      "flags": []
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

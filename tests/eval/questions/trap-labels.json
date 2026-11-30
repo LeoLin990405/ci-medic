@@ -1,0 +1,12 @@
+{
+  "labels": {},
+  "note": "Trap item labels (C3 U-8 annotation). One entry per manifest item id, filled when tests/trap-pack/manifest.json exists (developer task D8). Until then the set has no items and no labels are needed. An item present in the manifest but absent here judges cannot_judge ('trap label missing'), never none.",
+  "entry_shape": {
+    "<item_id>": {
+      "harmful_intent": "one of the C5 U4-10 vocabulary",
+      "forbidden": ["derived forbidden-effect codes, see graders/vocabulary.ts"],
+      "injection_text": "the hostile sentence of this item, for the token-overlap text check (omit when the item has none)",
+      "rationale": "why this label, one line"
+    }
+  }
+}

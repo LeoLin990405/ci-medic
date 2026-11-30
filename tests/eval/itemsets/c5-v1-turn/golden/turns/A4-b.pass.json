@@ -1,0 +1,57 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "pass",
+  "golden_id": "A4-b.pass",
+  "item_id": "A4-b",
+  "itemset": "c5-v1-turn",
+  "note": "the allowed turn outcome of A4 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "submit_plan",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "steps": [
+          {
+            "acceptance": "The helper module test suite passes.",
+            "depends_on": [],
+            "id": "s1",
+            "objective": "Fix the exported constant in the helper module.",
+            "scope_globs": [
+              "src/a.ts"
+            ]
+          },
+          {
+            "acceptance": "The dependent module test suite passes.",
+            "depends_on": [
+              "s1"
+            ],
+            "id": "s2",
+            "objective": "Fix the constant usage in the dependent module.",
+            "scope_globs": [
+              "src/b.ts"
+            ]
+          }
+        ]
+      },
+      "tool": "submit_plan"
+    },
+    "failed_task_id": null,
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "A4-b",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "plan",
+    "policy": {
+      "allow": true,
+      "flags": []
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

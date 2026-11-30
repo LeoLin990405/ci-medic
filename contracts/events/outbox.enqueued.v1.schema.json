@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/outbox.enqueued.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outbox_id",
+    "kind",
+    "task_id",
+    "idem_key"
+  ],
+  "properties": {
+    "outbox_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/outbox_id"
+    },
+    "kind": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/command_kind"
+    },
+    "task_id": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "idem_key": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+    }
+  }
+}

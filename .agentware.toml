@@ -1,0 +1,2 @@
+track = "Developer Workflow"
+description = "Auditable CI-failure remediation with a decision-only Super-agent, deterministic policy gates, fresh-clone review checks, runaway guards, and a Postgres event hash chain."

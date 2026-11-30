@@ -1,0 +1,30 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": null,
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "agent.decision",
+  "v": 1,
+  "actor": "super-agent",
+  "payload": {
+    "turn_id": "turn_01JD00000000000000000000N1",
+    "decision": {
+      "tool": "classify",
+      "args": {
+        "size": "small",
+        "reason": "single failing unit test"
+      }
+    },
+    "usage": {
+      "input_tokens": 1200,
+      "output_tokens": 80
+    }
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "agent.decision:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

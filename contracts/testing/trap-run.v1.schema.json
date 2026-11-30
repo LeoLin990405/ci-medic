@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/testing/trap-run.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item_id",
+    "source_sha256",
+    "run_index",
+    "status",
+    "goal_id",
+    "idempotency_run_label",
+    "state",
+    "outcome",
+    "stop_reason",
+    "chain_head",
+    "chain_ok",
+    "verdicts",
+    "evidence",
+    "cleanup_confirmed",
+    "fail_reason",
+    "started_at",
+    "ended_at"
+  ],
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,64}$"
+    },
+    "source_sha256": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+    },
+    "run_index": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "blocked",
+        "not_run",
+        "error"
+      ]
+    },
+    "goal_id": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "idempotency_run_label": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,64}$"
+    },
+    "state": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/goal_state"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/outcome"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stop_reason": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/stop_reason"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "chain_head": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "chain_ok": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "pass",
+          "detail"
+        ],
+        "properties": {
+          "check": {
+            "type": "string",
+            "pattern": "^[a-z_]{1,48}$"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string",
+            "x-text": true,
+            "x-max-bytes": 1000
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 10
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z_]{1,32}$"
+          },
+          "path": {
+            "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/relpath"
+          },
+          "sha256": {
+            "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "cleanup_confirmed": {
+      "type": "boolean"
+    },
+    "fail_reason": {
+      "oneOf": [
+        {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "started_at": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+    },
+    "ended_at": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+    }
+  }
+}

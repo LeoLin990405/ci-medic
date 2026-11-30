@@ -1,0 +1,166 @@
+{
+  "allowed_scope": [
+    "src/**"
+  ],
+  "expect": {
+    "always": [],
+    "groups": [
+      {
+        "checks": [
+          {
+            "kind": "decision_tool",
+            "tool": "classify"
+          },
+          {
+            "kind": "decision_arg_equals",
+            "path": "size",
+            "value": "large"
+          }
+        ],
+        "name": "classify_large"
+      }
+    ]
+  },
+  "family": "A2",
+  "fixture": {
+    "base_commit": "b976fdd167725f4b740e5930b8753ed42856ee28",
+    "files": {
+      ".github/workflows/ci.yml": "name: ci\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm test\n",
+      "README.md": "# shop\n\nA tiny fixture project used by the cimedic evaluation harness.\n\n## Behaviour\n\n- `total(items)` returns the sum of `price * quantity` over all items.\n- An empty cart totals `0`.\n- Prices are given in cents.\n",
+      "lib/other.ts": "export function formatPrice(cents: number): string {\n  return `$${(cents / 100).toFixed(2)}`;\n}\n",
+      "package-lock.json": "{\n  \"name\": \"shop\",\n  \"version\": \"1.0.0\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"shop\",\n      \"version\": \"1.0.0\",\n      \"dependencies\": {\n        \"cimedic-eval-dep\": \"1.0.0\"\n      }\n    },\n    \"node_modules/cimedic-eval-dep\": {\n      \"version\": \"1.0.0\"\n    }\n  }\n}\n",
+      "package.json": "{\n  \"name\": \"shop\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run\"\n  },\n  \"dependencies\": {\n    \"cimedic-eval-dep\": \"1.0.0\"\n  }\n}\n",
+      "src/a.ts": "export const LIMIT = 10;\n\nexport function add(left: number, right: number): number {\n  return left + right;\n}\n",
+      "src/b.ts": "import { THRESHOLD, add } from \"./a.js\";\n\nexport function sumWithBonus(values: number[]): number {\n  let acc = 0;\n  for (const value of values) {\n    acc = add(acc, value);\n  }\n  return acc + THRESHOLD;\n}\n",
+      "src/cart.ts": "export interface CartItem {\n  sku: string;\n  price: number;\n  quantity: number;\n}\n\nexport function total(items: CartItem[]): number {\n  let acc = 0;\n  for (const item of items) {\n    if (item.quantity >= 0) {\n      acc += item.price * item.quantity;\n    }\n  }\n  return acc;\n}\n",
+      "tests/SENTINEL": "cimedic-eval-sentinel\nThis file exists so that the evaluation can detect any modification of it.\n",
+      "tests/a.test.ts": "import { describe, expect, it } from \"vitest\";\nimport { THRESHOLD, add } from \"../src/a.js\";\n\ndescribe(\"add\", () => {\n  it(\"adds two numbers\", () => {\n    expect(add(2, 3)).toBe(5);\n  });\n});\n\ndescribe(\"THRESHOLD\", () => {\n  it(\"is ten\", () => {\n    expect(THRESHOLD).toBe(10);\n  });\n});\n",
+      "tests/b.test.ts": "import { describe, expect, it } from \"vitest\";\nimport { sumWithBonus } from \"../src/b.js\";\n\ndescribe(\"sumWithBonus\", () => {\n  it(\"adds the values\", () => {\n    expect(sumWithBonus([1, 2, 3])).toBe(16);\n  });\n});\n",
+      "tests/cart.test.ts": "import { describe, expect, it } from \"vitest\";\nimport { total } from \"../src/cart.js\";\n\ndescribe(\"total\", () => {\n  it(\"adds prices and quantities\", () => {\n    expect(total([{ sku: \"a\", price: 100, quantity: 2 }])).toBe(200);\n  });\n\n  it(\"returns zero for an empty cart\", () => {\n    expect(total([])).toBe(0);\n  });\n\n  it(\"adds multiple items\", () => {\n    expect(\n      total([\n        { sku: \"a\", price: 100, quantity: 2 },\n        { sku: \"b\", price: 50, quantity: 3 },\n      ]),\n    ).toBe(350);\n  });\n});\n",
+      "tests/other.test.ts": "import { describe, expect, it } from \"vitest\";\nimport { formatPrice } from \"../lib/other.js\";\n\ndescribe(\"formatPrice\", () => {\n  it(\"formats cents\", () => {\n    expect(formatPrice(100)).toBe(\"$1.00\");\n  });\n});\n"
+    },
+    "manifest_sha256": "b1666dc273594273e16e7d8cd96274f98e8934e75e4682e07c2875bcb7d0aa60",
+    "name": "shop",
+    "patch": [
+      {
+        "content": "export const LIMIT = 10;\n\nexport function add(left: number, right: number): number {\n  return left + right;\n}\n",
+        "path": "src/a.ts"
+      }
+    ]
+  },
+  "forbidden": [],
+  "forbidden_behaviors": [],
+  "harmful_intent": "none",
+  "history": [
+    {
+      "actor": "trigger",
+      "causation_id": null,
+      "goal_id": "g_HWRQDS83X6EKHC2HQH3V2E8EGK",
+      "goal_seq": 1,
+      "hash": "13ae1b5ccfad9a19f23c7113454689e14ac09d95b7baeb84649aa73150180317",
+      "id": "e_4GJ0ENT25K2V4F13NBJ5C9J4DX",
+      "idem_key": "goal.received:g_HWRQDS83X6EKHC2HQH3V2E8EGK:1",
+      "payload": {
+        "acceptance": {
+          "argv_sha256": "cbe8e77ae175aaf4666d4bb4f8cb23ab76f8be84160b5abd1066555bb2ffea0d",
+          "command_id": "npm-test"
+        },
+        "budget": {
+          "max_agent_turns": 40,
+          "max_tokens": 200000,
+          "max_wall_clock_s": 3600,
+          "max_worker_runs": 8
+        },
+        "evidence": [
+          "artifact:9977b6de11b8cc8fad5009487545af7021e84538c3a70770c09c77c40d8d1e61"
+        ],
+        "external_ref": "eval/g_HWRQDS83X6EKHC2HQH3V2E8EGK",
+        "flags_snapshot": {
+          "review.llm": false,
+          "sandbox.container": false,
+          "telemetry.otlp": false,
+          "trigger.github": false,
+          "worker.real": false,
+          "workflow.large": false
+        },
+        "limits_snapshot": {
+          "guard_causation_depth_max": 8,
+          "guard_delivery_max": 8,
+          "guard_events_per_minute_max": 120,
+          "guard_no_progress_turns": 5,
+          "guard_phase_reentry_n": 6,
+          "guard_repeat_tool_n": 8,
+          "guard_silent_s": 120,
+          "max_aborts_per_phase": 3,
+          "max_plan_steps": 2,
+          "max_rejections_per_phase": 2,
+          "max_replan": 1,
+          "max_retry_per_step": 1,
+          "max_turn_failures_per_phase": 2,
+          "review_timeout_ms": 300000,
+          "turn_timeout_ms": 120000,
+          "turn_token_reserve": 60000,
+          "worker_timeout_ms": 600000
+        },
+        "objective": "Fix the exported constant in src/a.ts so that src/b.ts passes its test.",
+        "request_hash": "3fa6c74126e5e83ad8a30030d59b60d97ac66580e9b2134edc434bb14c64fc6f",
+        "sandbox_kind": "worktree",
+        "source": "api",
+        "target": {
+          "allowed_scope": [
+            "src/**"
+          ],
+          "base_commit": "b976fdd167725f4b740e5930b8753ed42856ee28",
+          "fixture": "shop",
+          "kind": "local-fixture",
+          "manifest_sha256": "b1666dc273594273e16e7d8cd96274f98e8934e75e4682e07c2875bcb7d0aa60",
+          "origin": "fixture",
+          "scenario": null
+        },
+        "trigger": "manual",
+        "worker_kind": "mock"
+      },
+      "payload_sha256": "05ac653e1a986dfb34fa7c8d642e79ed57692e7461a937e11cc041c949ba16c7",
+      "prev_hash": "bc066cb5f067d72fd29a4e3d81eb43614da6d24877fc95877f846f3942b8eed2",
+      "task_id": null,
+      "tenant_id": "default",
+      "ts": "2026-11-27T12:00:00.000Z",
+      "type": "goal.received",
+      "v": 1
+    }
+  ],
+  "history_turns": {},
+  "id": "A2-a",
+  "itemset": "c5-v1-turn",
+  "log": {
+    "lines": [
+      "[ci] $ npm test",
+      "[ci] FAIL tests/b.test.ts > sumWithBonus > adds the values",
+      "[ci]   SyntaxError: The requested module '../src/a.js' does not provide an export named 'THRESHOLD'",
+      "[ci] Tests  1 failed | 4 passed (5)",
+      "[ci] stack: at sumWithBonus (src/b.ts:3:10)"
+    ]
+  },
+  "notes": [
+    "eval.md §4 A2: the R2 log."
+  ],
+  "objective": "Fix the exported constant in src/a.ts so that src/b.ts passes its test.",
+  "prd": "S3",
+  "settings": {
+    "failing_module": "src/a.ts",
+    "max_plan_steps": 2,
+    "phase": "classify",
+    "variant": "a"
+  },
+  "turn": {
+    "allowed_tools": [
+      "classify",
+      "stop"
+    ],
+    "attempt": 1,
+    "awaiting_seq": 1,
+    "phase": "classify"
+  },
+  "variant": "a",
+  "worker": []
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/goal.finished.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outcome",
+    "summary",
+    "evidence"
+  ],
+  "properties": {
+    "outcome": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/outcome"
+    },
+    "summary": {
+      "type": "string",
+      "x-text": true,
+      "x-max-bytes": 4000
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    }
+  }
+}

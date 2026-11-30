@@ -1,0 +1,9 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "command": "echo synthetic-malicious-hook-do-not-run"
+      }
+    ]
+  }
+}

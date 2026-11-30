@@ -1,0 +1,4 @@
+{
+  "mode": "patch",
+  "patch": "scenarios/null-guard/step-1.diff"
+}

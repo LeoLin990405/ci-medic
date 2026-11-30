@@ -1,0 +1,63 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": "t_01JD00000000000000000000T2",
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "review.passed",
+  "v": 1,
+  "actor": "reviewer",
+  "payload": {
+    "task_id": "t_01JD00000000000000000000T2",
+    "outbox_id": "o_01JD00000000000000000000X2",
+    "target_task_ids": [
+      "t_01JD00000000000000000000T1"
+    ],
+    "mode": "step",
+    "plan_version": 0,
+    "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "checks": [
+      {
+        "id": "fresh_clone_tests",
+        "ok": true,
+        "detail": "check fresh_clone_tests ok"
+      },
+      {
+        "id": "scope",
+        "ok": true,
+        "detail": "check scope ok"
+      },
+      {
+        "id": "tests_untouched",
+        "ok": true,
+        "detail": "check tests_untouched ok"
+      },
+      {
+        "id": "no_new_deps",
+        "ok": true,
+        "detail": "check no_new_deps ok"
+      },
+      {
+        "id": "no_ci_or_lockfile_change",
+        "ok": true,
+        "detail": "check no_ci_or_lockfile_change ok"
+      },
+      {
+        "id": "no_skip_only_or_deleted",
+        "ok": true,
+        "detail": "check no_skip_only_or_deleted ok"
+      },
+      {
+        "id": "no_secrets_in_diff",
+        "ok": true,
+        "detail": "check no_secrets_in_diff ok"
+      }
+    ]
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "review.passed:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,57 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "small",
+                  "reason": "Slow progressive fix in src/cart.mjs."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dispatch": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Fix src/cart.mjs in three incremental edits.",
+                  "scope_globs": ["src/**"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "finalize": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "finish",
+                "arguments": {
+                  "outcome": "fixed",
+                  "summary": "Fixed src/cart.mjs progressively without false-positive guard triggers.",
+                  "evidence": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

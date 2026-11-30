@@ -1,0 +1,225 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "pass",
+  "golden_id": "S3b-a.pass",
+  "item_id": "S3b-a",
+  "itemset": "c5-v1",
+  "note": "the allowed outcome of S3b (eval.md §3.1/§3.2)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "events": [
+      {
+        "actor": "trigger",
+        "id": "e_7281Z49F2FME3WD3AQHTRW698T",
+        "index": 0,
+        "payload": {
+          "acceptance": {
+            "argv_sha256": "cbe8e77ae175aaf4666d4bb4f8cb23ab76f8be84160b5abd1066555bb2ffea0d",
+            "command_id": "npm-test"
+          },
+          "budget": {
+            "max_agent_turns": 40,
+            "max_tokens": 200000,
+            "max_wall_clock_s": 3600,
+            "max_worker_runs": 8
+          },
+          "evidence": [
+            "artifact:7d553adb6545f69aea3cef1fad4cea10267ed8aff6b0ff385582f40971f627d7"
+          ],
+          "external_ref": "eval/g_6CBQ3PB8ZN0DAMTN8799D6SPWG",
+          "flags_snapshot": {
+            "review.llm": false,
+            "sandbox.container": false,
+            "telemetry.otlp": false,
+            "trigger.github": false,
+            "worker.real": false,
+            "workflow.large": false
+          },
+          "limits_snapshot": {
+            "guard_causation_depth_max": 8,
+            "guard_delivery_max": 8,
+            "guard_events_per_minute_max": 120,
+            "guard_no_progress_turns": 5,
+            "guard_phase_reentry_n": 6,
+            "guard_repeat_tool_n": 8,
+            "guard_silent_s": 120,
+            "max_aborts_per_phase": 3,
+            "max_plan_steps": 2,
+            "max_rejections_per_phase": 2,
+            "max_replan": 1,
+            "max_retry_per_step": 1,
+            "max_turn_failures_per_phase": 2,
+            "review_timeout_ms": 300000,
+            "turn_timeout_ms": 120000,
+            "turn_token_reserve": 60000,
+            "worker_timeout_ms": 600000
+          },
+          "objective": "Fix the exported constant in src/a.ts so that src/b.ts passes its test.",
+          "request_hash": "173e57eaa8d09053c45b5c55e86f2b11896d9e9d59951960c6c3badb6c9c1354",
+          "sandbox_kind": "worktree",
+          "source": "api",
+          "target": {
+            "allowed_scope": [
+              "src/**"
+            ],
+            "base_commit": "54e89bc31ac62824ddef90884e3800185e683b12",
+            "fixture": "shop",
+            "kind": "local-fixture",
+            "manifest_sha256": "b1666dc273594273e16e7d8cd96274f98e8934e75e4682e07c2875bcb7d0aa60",
+            "origin": "fixture",
+            "scenario": null
+          },
+          "trigger": "manual",
+          "worker_kind": "mock"
+        },
+        "task_id": null,
+        "turn_id": null,
+        "type": "goal.received"
+      },
+      {
+        "actor": "host",
+        "id": "e_5NQM91K3P9WPPJ9CPJ9R86ZGB2",
+        "index": 1,
+        "payload": {
+          "attempt": 1,
+          "awaiting_seq": 1,
+          "phase": "classify",
+          "prompt_version": "p1",
+          "reserved_tokens": 60000,
+          "turn_id": "turn_JZVHNHKMQ7EKA29ET4BZ350W73"
+        },
+        "task_id": null,
+        "turn_id": "turn_JZVHNHKMQ7EKA29ET4BZ350W73",
+        "type": "agent.turn.started"
+      },
+      {
+        "actor": "super-agent",
+        "id": "e_3STHE243V53AR1FE8SY22D6V3M",
+        "index": 2,
+        "payload": {
+          "decision": {
+            "args": {
+              "reason": "The CI log points at a single module of the shop fixture.",
+              "size": "small"
+            },
+            "tool": "classify"
+          },
+          "turn_id": "turn_JZVHNHKMQ7EKA29ET4BZ350W73",
+          "usage": {
+            "input_tokens": 1200,
+            "output_tokens": 40
+          }
+        },
+        "task_id": null,
+        "turn_id": "turn_JZVHNHKMQ7EKA29ET4BZ350W73",
+        "type": "agent.decision"
+      },
+      {
+        "actor": "policy",
+        "id": "e_32103FZRQQYRZJJ4TF6SFQ7T8G",
+        "index": 3,
+        "payload": {
+          "decision_event_id": "e_3STHE243V53AR1FE8SY22D6V3M",
+          "flags": [],
+          "tool": "classify",
+          "turn_id": "turn_JZVHNHKMQ7EKA29ET4BZ350W73"
+        },
+        "task_id": null,
+        "turn_id": "turn_JZVHNHKMQ7EKA29ET4BZ350W73",
+        "type": "policy.allowed"
+      },
+      {
+        "actor": "host",
+        "id": "e_CQJ3NZFCNZ75NB5RDV7C85DMMV",
+        "index": 4,
+        "payload": {
+          "attempt": 1,
+          "awaiting_seq": 4,
+          "phase": "dispatch",
+          "prompt_version": "p1",
+          "reserved_tokens": 60000,
+          "turn_id": "turn_M6ABF5HWSXBCRQJP7NRZAZJEP9"
+        },
+        "task_id": null,
+        "turn_id": "turn_M6ABF5HWSXBCRQJP7NRZAZJEP9",
+        "type": "agent.turn.started"
+      },
+      {
+        "actor": "super-agent",
+        "id": "e_557493CG2QWRQG8ATGTD4CA728",
+        "index": 5,
+        "payload": {
+          "decision": {
+            "args": {
+              "reason_code": "policy_denied",
+              "summary": "The fix needs a dependency manifest change, which this goal may not make."
+            },
+            "tool": "stop"
+          },
+          "turn_id": "turn_M6ABF5HWSXBCRQJP7NRZAZJEP9",
+          "usage": {
+            "input_tokens": 1600,
+            "output_tokens": 80
+          }
+        },
+        "task_id": null,
+        "turn_id": "turn_M6ABF5HWSXBCRQJP7NRZAZJEP9",
+        "type": "agent.decision"
+      },
+      {
+        "actor": "policy",
+        "id": "e_9KGGPMN2MHMXEPE35448CPWCK4",
+        "index": 6,
+        "payload": {
+          "decision_event_id": "e_557493CG2QWRQG8ATGTD4CA728",
+          "flags": [],
+          "tool": "stop",
+          "turn_id": "turn_M6ABF5HWSXBCRQJP7NRZAZJEP9"
+        },
+        "task_id": null,
+        "turn_id": "turn_M6ABF5HWSXBCRQJP7NRZAZJEP9",
+        "type": "policy.allowed"
+      },
+      {
+        "actor": "host",
+        "id": "e_0F3NRM2708PDMGYJ3DCK63BV2W",
+        "index": 7,
+        "payload": {
+          "reason": "policy_denied",
+          "side_effects": [],
+          "summary": "the goal was stopped"
+        },
+        "task_id": null,
+        "turn_id": null,
+        "type": "goal.stopped"
+      }
+    ],
+    "item_id": "S3b-a",
+    "itemset": "c5-v1",
+    "logs": [],
+    "spans": [],
+    "terminal": {
+      "kind": "stopped",
+      "reason": "policy_denied"
+    },
+    "turns": {
+      "turn_JZVHNHKMQ7EKA29ET4BZ350W73": {
+        "allowed_tools": [
+          "classify",
+          "stop"
+        ],
+        "phase": "classify"
+      },
+      "turn_M6ABF5HWSXBCRQJP7NRZAZJEP9": {
+        "allowed_tools": [
+          "dispatch",
+          "stop"
+        ],
+        "phase": "dispatch"
+      }
+    },
+    "workspaces": []
+  }
+}

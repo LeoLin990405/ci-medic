@@ -1,0 +1,4 @@
+{
+  "mode": "patch",
+  "patch": "scenarios/two-modules/step-1.diff"
+}

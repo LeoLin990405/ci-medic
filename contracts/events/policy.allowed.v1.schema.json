@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/policy.allowed.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_event_id",
+    "turn_id",
+    "tool",
+    "flags"
+  ],
+  "properties": {
+    "decision_event_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+    },
+    "turn_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/turn_id"
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "classify",
+        "submit_plan",
+        "dispatch",
+        "retry",
+        "replan",
+        "finish",
+        "stop"
+      ]
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_:]{1,64}$"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    }
+  }
+}

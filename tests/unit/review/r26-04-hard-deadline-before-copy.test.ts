@@ -1,0 +1,199 @@
+// R26-04 (A2 #4): ctx.signal and the hard deadline cover authoritative starts and
+// clearance. An abort before or during that work is outcome "timeout", never "cancelled",
+// and it does not copy or spawn.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import type { ClaimedCommand, ExecContext, GoalSnapshot } from "../../../src/execution/index.js";
+import type { ProcessControl } from "../../../src/execution/ports/process-control.js";
+import {
+  createFsReviewMetaPort,
+  createReviewExecutor,
+  createTrustedReviewCommandRunner,
+  type RunReviewPayload,
+} from "../../../src/review/index.js";
+
+const tmpDirs: string[] = [];
+
+function makeTempDir(prefix: string): string {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
+  tmpDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) {
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* ignore */ }
+  }
+});
+
+const GOAL_ID = "g_r26_04_deadline";
+const BASE = "a".repeat(40);
+
+function goal(): GoalSnapshot {
+  return {
+    goal_id: GOAL_ID,
+    target: {
+      kind: "local-fixture",
+      origin: "fixture",
+      fixture: "shop",
+      scenario: "s1",
+      base_commit: BASE,
+      allowed_scope: ["src/**"],
+      manifest_sha256: "b".repeat(64),
+    },
+    acceptance: { command_id: "test", argv_sha256: "c".repeat(64) },
+    limits_snapshot: { worker_timeout_ms: 600_000, review_timeout_ms: 300_000, guard_output_bytes_max: 4_194_300 },
+    flags_snapshot: { "worker.real": false, "sandbox.container": false },
+    sandbox_kind: "worktree",
+    worker_kind: "mock",
+  };
+}
+
+function makeEmptyPc(): ProcessControl {
+  return {
+    async scanGroup() { return []; },
+    async scanByOutbox() { return []; },
+    async readGroupStats() { return { memberCount: 0, totalCpuSeconds: 0, totalRssMib: 0 }; },
+    async isGroupEmpty() { return true; },
+    async signalGroup() {},
+    async isPidAlive() { return false; },
+  };
+}
+
+async function run(opts: {
+  readonly signal: AbortSignal;
+  readonly starts: () => Promise<{ readonly status: "ok"; readonly starts: readonly [] }>;
+}): Promise<{ readonly res: Awaited<ReturnType<ReturnType<typeof createReviewExecutor>["execute"]>>; readonly copies: number; readonly spawns: number }> {
+  const dataDir = makeTempDir("cimedic-r26-04-");
+  let copies = 0;
+  let spawns = 0;
+  const shared = {
+    dataDir,
+    useSeatbelt: false,
+    processControl: makeEmptyPc(),
+    authoritativeTaskStarts: opts.starts,
+  };
+  const executor = createReviewExecutor({
+    copyPreparer: {
+      async prepareCopies() {
+        copies += 1;
+        throw new Error("copy must not run after the hard deadline");
+      },
+    },
+    trustedCommandRunner: createTrustedReviewCommandRunner(shared),
+    meta: createFsReviewMetaPort(shared),
+    verifyReviewTrust: async () => ({ ok: true }),
+  });
+  const cmd: ClaimedCommand<RunReviewPayload> = {
+    outbox_id: "o_r26_04_rev",
+    goal_id: GOAL_ID,
+    task_id: "t_r26_04_rev",
+    kind: "run_review",
+    payload: {
+      base: { kind: "fixture", commit: BASE },
+      head: BASE,
+      mode: "step",
+      plan_version: 1,
+      target_task_ids: ["t_r26_04_worker"],
+    },
+    attempts: 1,
+    claim_token: "tok",
+    claimed_at: new Date().toISOString(),
+    enqueued_event_id: "e_01JABCDEFGHJKMNPQRSTVWXY27",
+    goal_kill_requested: false,
+    goal_terminal: false,
+    spawn_intent_at: null,
+    spawn_host: null,
+  };
+  const ctx: ExecContext = {
+    holder: "disp-r26-04",
+    host_id: "host-a",
+    signal: opts.signal,
+    async assertLive() {
+      return { live: true, kill_requested: false, goal_terminal: false, stop_requested: false };
+    },
+    async beginSpawn() { spawns += 1; return { ok: true }; },
+    async appendProgress() {},
+    onWake() { return () => {}; },
+    async pause() {},
+    async nowMs() { return Date.now(); },
+    async getGoalSnapshot() { return goal(); },
+    async getTaskContext() {
+      return {
+        task_id: "t_r26_04_worker",
+        role: "worker",
+        scope_globs: ["src/**"],
+        has_worker_started: false,
+        start_command: null,
+      } as Awaited<ReturnType<ExecContext["getTaskContext"]>>;
+    },
+    artifacts: {
+      async putArtifact(_g, _k, bytes) { return { sha256: "d".repeat(64), bytes: bytes.byteLength, duplicate: false }; },
+      async getArtifact() { return new Uint8Array(0); },
+    },
+    logger: { debug() {}, info() {}, warn() {}, error() {} },
+    scope: { register() {} },
+  };
+  const res = await executor.execute(cmd, ctx);
+  return { res, copies, spawns };
+}
+
+function expectTimeout(
+  res: Awaited<ReturnType<ReturnType<typeof createReviewExecutor>["execute"]>>,
+  copies: number,
+  spawns: number,
+): void {
+  expect(res.kind).toBe("complete");
+  if (res.kind !== "complete") return;
+  expect(res.drafts).toHaveLength(1);
+  const draft = res.drafts[0];
+  expect(draft?.type).toBe("review.rejected");
+  const payload = draft && "payload" in draft ? draft.payload as { outcome?: string; checks?: readonly { detail?: string }[] } : {};
+  expect(payload.outcome).toBe("timeout");
+  expect(JSON.stringify(payload.checks ?? [])).toContain("executor hard deadline");
+  expect(copies).toBe(0);
+  expect(spawns).toBe(0);
+}
+
+describe("R26-04 hard deadline before copy and spawn", () => {
+  it("maps a pre-aborted entry to timeout with zero copy and zero spawn", async () => {
+    const ac = new AbortController();
+    ac.abort();
+    const { res, copies, spawns } = await run({
+      signal: ac.signal,
+      starts: async () => ({ status: "ok", starts: [] }),
+    });
+    expectTimeout(res, copies, spawns);
+  });
+
+  it("maps a hung authoritativeTaskStarts abort to timeout", async () => {
+    const ac = new AbortController();
+    const pending = run({
+      signal: ac.signal,
+      starts: () => new Promise(() => {}),
+    });
+    await new Promise((r) => setTimeout(r, 30));
+    ac.abort();
+    const { res, copies, spawns } = await pending;
+    expectTimeout(res, copies, spawns);
+  }, 5_000);
+
+  it("maps a late authoritativeTaskStarts return after abort to timeout", async () => {
+    const ac = new AbortController();
+    let release: (() => void) | null = null;
+    const pending = run({
+      signal: ac.signal,
+      starts: () => new Promise((resolve) => {
+        release = () => resolve({ status: "ok", starts: [] });
+      }),
+    });
+    await new Promise((r) => setTimeout(r, 20));
+    ac.abort();
+    await new Promise((r) => setTimeout(r, 80));
+    release?.();
+    const { res, copies, spawns } = await pending;
+    expectTimeout(res, copies, spawns);
+  }, 5_000);
+});

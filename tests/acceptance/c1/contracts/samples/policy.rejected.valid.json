@@ -1,0 +1,25 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": null,
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "policy.rejected",
+  "v": 1,
+  "actor": "policy",
+  "payload": {
+    "decision_event_id": "e_01JD00000000000000000000E2",
+    "turn_id": "turn_01JD00000000000000000000N1",
+    "tool": "dispatch",
+    "rule": "scope",
+    "detail": "scope glob outside allowed scope",
+    "overreach": false,
+    "rejections_in_phase": 1
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "policy.rejected:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

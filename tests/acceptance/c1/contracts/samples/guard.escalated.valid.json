@@ -1,0 +1,25 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": "t_01JD00000000000000000000T1",
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "guard.escalated",
+  "v": 1,
+  "actor": "host",
+  "payload": {
+    "level": "warn",
+    "detector": "silent",
+    "task_id": "t_01JD00000000000000000000T1",
+    "turn_id": null,
+    "observed": 130,
+    "threshold": 120,
+    "detail": "no output for 130 s"
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "guard.escalated:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

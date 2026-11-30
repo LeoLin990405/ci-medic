@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/guard.escalated.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "level",
+    "detector",
+    "task_id",
+    "turn_id",
+    "observed",
+    "threshold",
+    "detail"
+  ],
+  "properties": {
+    "level": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/guard_level"
+    },
+    "detector": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/guard_detector"
+    },
+    "task_id": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "turn_id": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/turn_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "detail": {
+      "type": "string",
+      "x-text": true,
+      "x-max-bytes": 2048
+    }
+  }
+}

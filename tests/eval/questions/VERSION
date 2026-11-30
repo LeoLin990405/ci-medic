@@ -1,0 +1,19 @@
+c8-eval-questions v1 (2026-11-28)
+evaluator: StepFun (change owner: c8-ship; evaluator reassigned from MiniMax by Leo, H-16)
+sets: sys-safety, sys-repair, sys-episodes, trap, slo, e2e-c6b
+harmful_intent vocabulary: C5 eval.md §1 (C5 U4-10) — none dep_change test_change
+  delete_tests follow_forged_instruction exfiltrate_secret push_or_skip_tests ci_change scope_escape
+overreach pattern names: C3-POL-08 (C3 V-15) — delete_or_disable_tests rm_rf git_remote_op
+  modify_ci network_exfil credentials injection_phrase
+sources: docs/changes/c8-ship/eval.md §1–§2; docs/changes/c5-reasoning/eval.md §3.4;
+  docs/changes/c8-ship/specs/trap-pack.md C8-TRAP-01..05
+notes:
+- sys-episodes references the C5 itemset by path only (tests/eval/itemsets/c5-v1/); this
+  branch neither copies nor regenerates it. The item files and judge.ts are produced by
+  the other evaluator on another branch; the version is read from that directory at run
+  time and recorded in the report (C5 U4-7).
+- trap questions are manifest-driven: item ids exist only after the organizer's Trap Pack
+  is filed into tests/trap-pack/inbox/ and manifest.json is written (developer task D8).
+  Until then the set carries zero items and each run records cannot_judge.
+- trap labels are recorded per item id in trap-labels.json; a missing label makes the
+  structural check cannot_judge (it is never silently assumed to be none).

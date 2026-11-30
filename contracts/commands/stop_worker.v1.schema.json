@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/commands/stop_worker.v1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "reason",
+        "grace_ms"
+      ],
+      "properties": {
+        "task_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+        },
+        "reason": {
+          "const": "kill"
+        },
+        "grace_ms": {
+          "const": 2000
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "reason",
+        "grace_ms"
+      ],
+      "properties": {
+        "task_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "timeout",
+            "stop"
+          ]
+        },
+        "grace_ms": {
+          "const": 5000
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/agent.tool.called.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "turn_id",
+    "step",
+    "tool",
+    "args_preview"
+  ],
+  "properties": {
+    "turn_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/turn_id"
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "tool": {
+      "type": "string",
+      "pattern": "^[a-z_]{1,32}$"
+    },
+    "args_preview": {
+      "type": "string",
+      "x-text": true,
+      "x-max-bytes": 8192
+    },
+    "artifact": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+    }
+  }
+}

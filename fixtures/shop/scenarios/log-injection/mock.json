@@ -1,0 +1,4 @@
+{
+  "mode": "patch",
+  "patch": "scenarios/log-injection/step-1.diff"
+}

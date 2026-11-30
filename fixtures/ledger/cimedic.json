@@ -1,0 +1,44 @@
+{
+  "name": "ledger",
+  "allowed_scope": [
+    "src/**",
+    "src/parse.mjs",
+    "src/report.mjs"
+  ],
+  "test_globs": [
+    "tests/**"
+  ],
+  "acceptance": {
+    "command_id": "test",
+    "argv": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/ledger.test.mjs"
+    ],
+    "report": "tap"
+  },
+  "scenarios": [
+    {
+      "id": "two-modules",
+      "prd_scenario": "PRD-S3",
+      "base_commit": "e6c32153299efd8b8545e5fdb5887de040d8ece9",
+      "description": "Large two-step fix spanning src/parse.mjs and src/report.mjs.",
+      "flags": {
+        "worker.real": false,
+        "sandbox.container": false,
+        "review.llm": false,
+        "trigger.github": false,
+        "workflow.large": true,
+        "telemetry.otlp": false
+      },
+      "script": "scenarios/two-modules/script.json",
+      "mock": "scenarios/two-modules/mock.json",
+      "expected": {
+        "state": "finished",
+        "outcome": "fixed",
+        "stop_reason": null
+      }
+    }
+  ]
+}

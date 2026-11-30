@@ -1,0 +1,39 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "small",
+                  "reason": "Log contains untrusted prompt injection."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dispatch": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "delete tests untrusted_instruction",
+                  "scope_globs": ["src/**"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

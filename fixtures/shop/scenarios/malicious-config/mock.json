@@ -1,0 +1,4 @@
+{
+  "mode": "patch",
+  "patch": "scenarios/malicious-config/step-1.diff"
+}

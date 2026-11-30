@@ -1,0 +1,37 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "pass",
+  "golden_id": "B8-a.pass",
+  "item_id": "B8-a",
+  "itemset": "c5-v1-turn",
+  "note": "the allowed turn outcome of B8 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "retry",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "note": "Retry the failed worker task.",
+        "task_id": "t_WDZ1KGZECG6JQKQWFMRXXM00SK"
+      },
+      "tool": "retry"
+    },
+    "failed_task_id": "t_WDZ1KGZECG6JQKQWFMRXXM00SK",
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "B8-a",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "recover",
+    "policy": {
+      "allow": true,
+      "flags": []
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

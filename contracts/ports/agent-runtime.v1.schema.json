@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/ports/agent-runtime.v1.schema.json",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/TurnRequest"
+    },
+    {
+      "$ref": "#/$defs/TurnEvent"
+    },
+    {
+      "$ref": "#/$defs/TurnResult"
+    }
+  ],
+  "$defs": {
+    "TurnRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal_id",
+        "turn_id",
+        "phase",
+        "attempt",
+        "awaiting_seq",
+        "allowed_tools",
+        "context",
+        "budget_remaining_tokens",
+        "deadline_ms"
+      ],
+      "properties": {
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "turn_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/turn_id"
+        },
+        "phase": {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/goal_state"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "awaiting_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "classify",
+              "submit_plan",
+              "dispatch",
+              "retry",
+              "replan",
+              "finish",
+              "stop"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 7
+        },
+        "tool_mode": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "narrowed"
+          ]
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prompt_version",
+            "system",
+            "user"
+          ],
+          "properties": {
+            "prompt_version": {
+              "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/prompt_version"
+            },
+            "system": {
+              "type": "string",
+              "x-text": true,
+              "x-max-bytes": 16384
+            },
+            "user": {
+              "type": "string",
+              "x-text": true,
+              "x-max-bytes": 65536
+            }
+          }
+        },
+        "budget_remaining_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000
+        }
+      }
+    },
+    "TurnEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "step",
+        "tool",
+        "preview"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "tool_called",
+            "tool_returned"
+          ]
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "tool": {
+          "type": "string",
+          "pattern": "^[a-z_]{1,32}$"
+        },
+        "preview": {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 8192
+        },
+        "ok": {
+          "type": "boolean"
+        }
+      }
+    },
+    "TurnResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "decision",
+            "usage",
+            "prompt_version"
+          ],
+          "properties": {
+            "kind": {
+              "const": "decision"
+            },
+            "decision": {
+              "$ref": "https://cimedic.local/contracts/decision.v1.schema.json"
+            },
+            "usage": {
+              "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/token_usage"
+            },
+            "prompt_version": {
+              "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/prompt_version"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "failure",
+            "detail",
+            "invalid_args_preview",
+            "usage"
+          ],
+          "properties": {
+            "kind": {
+              "const": "failed"
+            },
+            "failure": {
+              "type": "string",
+              "enum": [
+                "agent_step_limit",
+                "invalid_decision",
+                "llm_unavailable"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "enum": [
+                "multiple_decisions",
+                "raw_args_unavailable",
+                "retries_exhausted",
+                "attempt_cap",
+                "auth_failed",
+                "circuit_open",
+                "credential_missing",
+                "script_exhausted",
+                "script_mismatch",
+                "budget_insufficient",
+                "adapter_internal_error",
+                "step_limit",
+                "invalid_arguments"
+              ]
+            },
+            "invalid_args_preview": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "x-text": true,
+                  "x-max-bytes": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "usage": {
+              "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/token_usage"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "abort_reason",
+            "usage"
+          ],
+          "properties": {
+            "kind": {
+              "const": "aborted"
+            },
+            "abort_reason": {
+              "type": "string",
+              "enum": [
+                "turn_timeout",
+                "kill",
+                "runaway",
+                "lease_lost",
+                "shutdown",
+                "event_sink_failed",
+                "event_sink_timeout"
+              ]
+            },
+            "usage": {
+              "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/token_usage"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

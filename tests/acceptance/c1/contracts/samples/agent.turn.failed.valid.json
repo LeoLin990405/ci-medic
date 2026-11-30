@@ -1,0 +1,27 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": null,
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "agent.turn.failed",
+  "v": 1,
+  "actor": "host",
+  "payload": {
+    "turn_id": "turn_01JD00000000000000000000N1",
+    "phase": "classify",
+    "kind": "invalid_decision",
+    "detail": "no decision tool was called",
+    "invalid_args_preview": "{\"size\":\"huge\"}",
+    "usage": {
+      "input_tokens": 900,
+      "output_tokens": 40
+    }
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "agent.turn.failed:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

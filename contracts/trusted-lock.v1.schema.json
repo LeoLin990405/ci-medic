@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/trusted-lock.v1.schema.json",
+  "title": "Trusted fixture lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entries"
+  ],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "manifest_sha256",
+          "scenarios"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/name64"
+          },
+          "manifest_sha256": {
+            "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "base_commit",
+                "base_tree",
+                "trusted_trees",
+                "expected"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/name64"
+                },
+                "base_commit": {
+                  "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex40"
+                },
+                "base_tree": {
+                  "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex40"
+                },
+                "trusted_trees": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex40"
+                  },
+                  "minItems": 0,
+                  "maxItems": 16
+                },
+                "expected": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ids_sha256",
+                      "all_ok"
+                    ],
+                    "properties": {
+                      "ids_sha256": {
+                        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+                      },
+                      "all_ok": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

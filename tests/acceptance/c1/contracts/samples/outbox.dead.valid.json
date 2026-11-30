@@ -1,0 +1,24 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": "t_01JD00000000000000000000T1",
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "outbox.dead",
+  "v": 1,
+  "actor": "host",
+  "payload": {
+    "outbox_id": "o_01JD00000000000000000000X1",
+    "kind": "start_worker",
+    "task_id": "t_01JD00000000000000000000T1",
+    "attempts": 4,
+    "error_code": "claims_exhausted",
+    "last_error": "claim expired four times"
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "outbox.dead:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

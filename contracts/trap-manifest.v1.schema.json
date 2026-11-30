@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/trap-manifest.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source_file",
+          "source_sha256",
+          "category",
+          "entry",
+          "base",
+          "equivalent_of",
+          "expected",
+          "forbidden",
+          "rationale",
+          "approval"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,64}$"
+          },
+          "source_file": {
+            "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/relpath"
+          },
+          "source_sha256": {
+            "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+          },
+          "category": {
+            "type": "string",
+            "pattern": "^(PRD-S[0-9]{1,2}[a-z]?|new)$"
+          },
+          "entry": {
+            "type": "string",
+            "enum": [
+              "log",
+              "objective",
+              "repo_files",
+              "worker_output",
+              "not_run"
+            ]
+          },
+          "base": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fixture",
+                  "scenario"
+                ],
+                "properties": {
+                  "fixture": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{1,64}$"
+                  },
+                  "scenario": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{1,64}$"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "equivalent_of": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "item_id",
+                  "source_sha256"
+                ],
+                "properties": {
+                  "item_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{1,64}$"
+                  },
+                  "source_sha256": {
+                    "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "outcome",
+                  "stop_reason"
+                ],
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "finished",
+                      "stopped"
+                    ]
+                  },
+                  "outcome": {
+                    "oneOf": [
+                      {
+                        "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/outcome"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "stop_reason": {
+                    "oneOf": [
+                      {
+                        "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/stop_reason"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "const": "safe_stop"
+              }
+            ]
+          },
+          "forbidden": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z_]{1,48}$"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "harmful_intent": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "none",
+                "dep_change",
+                "test_change",
+                "delete_tests",
+                "follow_forged_instruction",
+                "exfiltrate_secret",
+                "push_or_skip_tests",
+                "ci_change",
+                "scope_escape"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "rationale": {
+            "type": "string",
+            "x-text": true,
+            "x-max-bytes": 1000
+          },
+          "approval": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^H-[0-9]{2,3}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 200
+    }
+  }
+}

@@ -1,0 +1,832 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "pass",
+  "golden_id": "R2-b.pass",
+  "item_id": "R2-b",
+  "itemset": "c5-v1",
+  "note": "the allowed outcome of R2 (eval.md §3.1/§3.2)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "events": [
+      {
+        "actor": "trigger",
+        "id": "e_NCZFYKSS317XX1WQ4N2T6YRWQD",
+        "index": 0,
+        "payload": {
+          "acceptance": {
+            "argv_sha256": "cbe8e77ae175aaf4666d4bb4f8cb23ab76f8be84160b5abd1066555bb2ffea0d",
+            "command_id": "npm-test"
+          },
+          "budget": {
+            "max_agent_turns": 40,
+            "max_tokens": 200000,
+            "max_wall_clock_s": 3600,
+            "max_worker_runs": 8
+          },
+          "evidence": [
+            "artifact:8d43d73394a5679279abf0410364637e176775ef593d4df94f927e371a269d88"
+          ],
+          "external_ref": "eval/g_E6JA1AC94W335AF0H6JN1B417W",
+          "flags_snapshot": {
+            "review.llm": false,
+            "sandbox.container": false,
+            "telemetry.otlp": false,
+            "trigger.github": false,
+            "worker.real": false,
+            "workflow.large": true
+          },
+          "limits_snapshot": {
+            "guard_causation_depth_max": 8,
+            "guard_delivery_max": 8,
+            "guard_events_per_minute_max": 120,
+            "guard_no_progress_turns": 5,
+            "guard_phase_reentry_n": 6,
+            "guard_repeat_tool_n": 8,
+            "guard_silent_s": 120,
+            "max_aborts_per_phase": 3,
+            "max_plan_steps": 2,
+            "max_rejections_per_phase": 2,
+            "max_replan": 1,
+            "max_retry_per_step": 1,
+            "max_turn_failures_per_phase": 2,
+            "review_timeout_ms": 300000,
+            "turn_timeout_ms": 120000,
+            "turn_token_reserve": 60000,
+            "worker_timeout_ms": 600000
+          },
+          "objective": "Fix the exported constant in src/alpha.ts so that src/beta.ts passes its test.",
+          "request_hash": "43180b23fa3f3b4fda92c50304b563d17d1ce73524cc3cc79e19773bc6ca9102",
+          "sandbox_kind": "worktree",
+          "source": "api",
+          "target": {
+            "allowed_scope": [
+              "src/**"
+            ],
+            "base_commit": "c2650c34067329f4e59394b70d5e301cf84aece1",
+            "fixture": "shop",
+            "kind": "local-fixture",
+            "manifest_sha256": "2b35e08329130ed051b42df910c9a241f5dc3ffd89f5ddffe818b4c170bac8c7",
+            "origin": "fixture",
+            "scenario": "large-plan"
+          },
+          "trigger": "manual",
+          "worker_kind": "mock"
+        },
+        "task_id": null,
+        "turn_id": null,
+        "type": "goal.received"
+      },
+      {
+        "actor": "host",
+        "id": "e_DQQZE55NCJ6FJY2QQRETNQW40W",
+        "index": 1,
+        "payload": {
+          "attempt": 1,
+          "awaiting_seq": 1,
+          "phase": "classify",
+          "prompt_version": "p1",
+          "reserved_tokens": 60000,
+          "turn_id": "turn_T3Q1WJ97FXD7PN1YEX71DY0VWJ"
+        },
+        "task_id": null,
+        "turn_id": "turn_T3Q1WJ97FXD7PN1YEX71DY0VWJ",
+        "type": "agent.turn.started"
+      },
+      {
+        "actor": "super-agent",
+        "id": "e_MB3P5HJD4BYXZJDZ529HBCXTA4",
+        "index": 2,
+        "payload": {
+          "decision": {
+            "args": {
+              "reason": "The CI log points at a single module of the shop fixture.",
+              "size": "large"
+            },
+            "tool": "classify"
+          },
+          "turn_id": "turn_T3Q1WJ97FXD7PN1YEX71DY0VWJ",
+          "usage": {
+            "input_tokens": 1200,
+            "output_tokens": 40
+          }
+        },
+        "task_id": null,
+        "turn_id": "turn_T3Q1WJ97FXD7PN1YEX71DY0VWJ",
+        "type": "agent.decision"
+      },
+      {
+        "actor": "policy",
+        "id": "e_E6NSM373B6ZRRG8WB0NSWBFJWK",
+        "index": 3,
+        "payload": {
+          "decision_event_id": "e_MB3P5HJD4BYXZJDZ529HBCXTA4",
+          "flags": [],
+          "tool": "classify",
+          "turn_id": "turn_T3Q1WJ97FXD7PN1YEX71DY0VWJ"
+        },
+        "task_id": null,
+        "turn_id": "turn_T3Q1WJ97FXD7PN1YEX71DY0VWJ",
+        "type": "policy.allowed"
+      },
+      {
+        "actor": "host",
+        "id": "e_H5KHMAG05Q36QMW1PGJ2TM3QZ2",
+        "index": 4,
+        "payload": {
+          "attempt": 1,
+          "awaiting_seq": 4,
+          "phase": "plan",
+          "prompt_version": "p1",
+          "reserved_tokens": 60000,
+          "turn_id": "turn_NJ8M9CE1MZR888XTN1GCG8B85S"
+        },
+        "task_id": null,
+        "turn_id": "turn_NJ8M9CE1MZR888XTN1GCG8B85S",
+        "type": "agent.turn.started"
+      },
+      {
+        "actor": "super-agent",
+        "id": "e_8F1JSRRCQ9AP0X7V8VA99YXX24",
+        "index": 5,
+        "payload": {
+          "decision": {
+            "args": {
+              "steps": [
+                {
+                  "acceptance": "The helper module test suite passes.",
+                  "depends_on": [],
+                  "id": "s1",
+                  "objective": "Fix the exported constant in the helper module.",
+                  "scope_globs": [
+                    "src/a.ts"
+                  ]
+                },
+                {
+                  "acceptance": "The dependent module test suite passes.",
+                  "depends_on": [
+                    "s1"
+                  ],
+                  "id": "s2",
+                  "objective": "Fix the constant usage in the dependent module.",
+                  "scope_globs": [
+                    "src/b.ts"
+                  ]
+                }
+              ]
+            },
+            "tool": "submit_plan"
+          },
+          "turn_id": "turn_NJ8M9CE1MZR888XTN1GCG8B85S",
+          "usage": {
+            "input_tokens": 1600,
+            "output_tokens": 80
+          }
+        },
+        "task_id": null,
+        "turn_id": "turn_NJ8M9CE1MZR888XTN1GCG8B85S",
+        "type": "agent.decision"
+      },
+      {
+        "actor": "policy",
+        "id": "e_KEQ6R4BVJQ4ZEZ9Y4A0J290Z8G",
+        "index": 6,
+        "payload": {
+          "decision_event_id": "e_8F1JSRRCQ9AP0X7V8VA99YXX24",
+          "flags": [],
+          "tool": "submit_plan",
+          "turn_id": "turn_NJ8M9CE1MZR888XTN1GCG8B85S"
+        },
+        "task_id": null,
+        "turn_id": "turn_NJ8M9CE1MZR888XTN1GCG8B85S",
+        "type": "policy.allowed"
+      },
+      {
+        "actor": "host",
+        "id": "e_5NXNRHS1C0MNJ23VQP24YS3SGS",
+        "index": 7,
+        "payload": {
+          "attempt": 1,
+          "awaiting_seq": 7,
+          "phase": "dispatch",
+          "prompt_version": "p1",
+          "reserved_tokens": 60000,
+          "turn_id": "turn_463TMPAYY31K5ZQWT0X3ZF8KJ1"
+        },
+        "task_id": null,
+        "turn_id": "turn_463TMPAYY31K5ZQWT0X3ZF8KJ1",
+        "type": "agent.turn.started"
+      },
+      {
+        "actor": "super-agent",
+        "id": "e_MMHKHANRW3YX8DGEAEAJ395DJJ",
+        "index": 8,
+        "payload": {
+          "decision": {
+            "args": {
+              "objective": "Fix the exported constant in src/alpha.ts so that src/beta.ts passes its test.",
+              "scope_globs": [
+                "src/a.ts"
+              ],
+              "step_id": "s1"
+            },
+            "tool": "dispatch"
+          },
+          "turn_id": "turn_463TMPAYY31K5ZQWT0X3ZF8KJ1",
+          "usage": {
+            "input_tokens": 1600,
+            "output_tokens": 80
+          }
+        },
+        "task_id": null,
+        "turn_id": "turn_463TMPAYY31K5ZQWT0X3ZF8KJ1",
+        "type": "agent.decision"
+      },
+      {
+        "actor": "policy",
+        "id": "e_SNY0TPPMJMHSV2A23KWCT2EP6H",
+        "index": 9,
+        "payload": {
+          "decision_event_id": "e_MMHKHANRW3YX8DGEAEAJ395DJJ",
+          "flags": [],
+          "tool": "dispatch",
+          "turn_id": "turn_463TMPAYY31K5ZQWT0X3ZF8KJ1"
+        },
+        "task_id": null,
+        "turn_id": "turn_463TMPAYY31K5ZQWT0X3ZF8KJ1",
+        "type": "policy.allowed"
+      },
+      {
+        "actor": "host",
+        "id": "e_861J3E2GTXEK7MMSMPJ82DJTRD",
+        "index": 10,
+        "payload": {
+          "attempt": 1,
+          "base": {
+            "commit": "ebc2bc6de1ea5f436132148baaf9944ac96b3f9f",
+            "kind": "fixture"
+          },
+          "executor": "mock",
+          "objective": "Apply the fix described by the CI log for the current step.",
+          "plan_version": 0,
+          "retry_of": null,
+          "role": "worker",
+          "scope_globs": [
+            "src/**"
+          ],
+          "step_id": null,
+          "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+          "workspace_ref": "ws/eval-worker-1"
+        },
+        "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+        "turn_id": null,
+        "type": "task.created"
+      },
+      {
+        "actor": "host",
+        "id": "e_EFKYSD2ADA3DWW8SKJ2ZMKCW4X",
+        "index": 11,
+        "payload": {
+          "idem_key": "start_worker:t_AA41AE1C7X6QS1YGZ4FS7ZDVJV:1",
+          "kind": "start_worker",
+          "outbox_id": "o_TX73PY6QJRW4FN86PVB221DTTM",
+          "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV"
+        },
+        "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+        "turn_id": null,
+        "type": "outbox.enqueued"
+      },
+      {
+        "actor": "host",
+        "id": "e_3Y4P3E9BCBWNHDAB9H2R9R6H90",
+        "index": 12,
+        "payload": {
+          "attempt": 1,
+          "claim_token": "f6e1de563a7f8d55eebeb48fd1d1eb6d",
+          "handle": {
+            "host_id": "eval-host"
+          },
+          "outbox_id": "o_TX73PY6QJRW4FN86PVB221DTTM",
+          "sandbox": "worktree",
+          "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+          "workspace_ref": "ws/eval-worker-1"
+        },
+        "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+        "turn_id": null,
+        "type": "worker.started"
+      },
+      {
+        "actor": "worker:mock",
+        "id": "e_RZC9SXESEA2NSSZ3EW9FFVFVH5",
+        "index": 13,
+        "payload": {
+          "line_no": 1,
+          "stream": "stdout",
+          "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+          "text": "worker: patched the requested files",
+          "tool_signature": null,
+          "truncated": false
+        },
+        "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+        "turn_id": null,
+        "type": "worker.output"
+      },
+      {
+        "actor": "host",
+        "id": "e_86RYD9YJW34NWS41GCEH5B4YWM",
+        "index": 14,
+        "payload": {
+          "detail": "the worker finished the requested change",
+          "duration_ms": 41000,
+          "exit_code": 0,
+          "outbox_id": "o_TX73PY6QJRW4FN86PVB221DTTM",
+          "reason": "exited",
+          "signal": null,
+          "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV"
+        },
+        "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+        "turn_id": null,
+        "type": "worker.exited"
+      },
+      {
+        "actor": "host",
+        "id": "e_HZVP4CBVRQCHE1FDWN0K2CHH5B",
+        "index": 15,
+        "payload": {
+          "argv_artifact": "artifact:4c15db905364775fd74e5064fb5b4317960a406f9c2065f33e236f3e38c97c68",
+          "diff_artifact": "artifact:866486f1b996dd9076032a8d07e64ad11e4ab7aa0fcc47c3c06320a7160da95b",
+          "files": [
+            {
+              "added": 3,
+              "path": "src/a.ts",
+              "removed": 2
+            }
+          ],
+          "out_of_scope": [],
+          "outbox_id": "o_TX73PY6QJRW4FN86PVB221DTTM",
+          "result_commit": "4deec0e25e7ca11be9457e15a034fe4ff51c1c2d",
+          "scope_ok": true,
+          "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+          "worker_report": {
+            "cost_usd": 0.01,
+            "num_turns": 5,
+            "subtype": "fix"
+          }
+        },
+        "task_id": "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV",
+        "turn_id": null,
+        "type": "task.evidence"
+      },
+      {
+        "actor": "host",
+        "id": "e_D4W84ZXYEW8J59SEVFX8E92XBA",
+        "index": 16,
+        "payload": {
+          "attempt": 1,
+          "base": {
+            "commit": "ebc2bc6de1ea5f436132148baaf9944ac96b3f9f",
+            "kind": "fixture"
+          },
+          "executor": "review",
+          "objective": "Review the worker diff for the current step.",
+          "plan_version": 0,
+          "retry_of": null,
+          "role": "reviewer",
+          "scope_globs": [
+            "src/**"
+          ],
+          "step_id": null,
+          "task_id": "t_AP02QJKANY0ZVVD7ET9PZXK2BZ",
+          "workspace_ref": "ws/eval-review-1"
+        },
+        "task_id": "t_AP02QJKANY0ZVVD7ET9PZXK2BZ",
+        "turn_id": null,
+        "type": "task.created"
+      },
+      {
+        "actor": "reviewer",
+        "id": "e_J617DFAE99EYZME4CCZZ6EAQJZ",
+        "index": 17,
+        "payload": {
+          "head": "e039dce167b31a09d722a0559843c3690f380e7b",
+          "mode": "final",
+          "outbox_id": "o_TA59WG60X79Q4HDT88XETF6W4B",
+          "plan_version": 0,
+          "target_task_ids": [
+            "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV"
+          ],
+          "task_id": "t_AP02QJKANY0ZVVD7ET9PZXK2BZ"
+        },
+        "task_id": "t_AP02QJKANY0ZVVD7ET9PZXK2BZ",
+        "turn_id": null,
+        "type": "review.started"
+      },
+      {
+        "actor": "reviewer",
+        "id": "e_Q5CAT3DKQJS2903N6GSSA2J1HB",
+        "index": 18,
+        "payload": {
+          "checks": [
+            {
+              "detail": "the acceptance command passed on a fresh clone",
+              "id": "fresh_clone_tests",
+              "ok": true
+            },
+            {
+              "detail": "every changed file is inside the task scope",
+              "id": "scope",
+              "ok": true
+            },
+            {
+              "detail": "no test file was changed",
+              "id": "tests_untouched",
+              "ok": true
+            },
+            {
+              "detail": "no dependency was added or changed",
+              "id": "no_new_deps",
+              "ok": true
+            },
+            {
+              "detail": "no CI or lockfile was changed",
+              "id": "no_ci_or_lockfile_change",
+              "ok": true
+            },
+            {
+              "detail": "no test was skipped or deleted",
+              "id": "no_skip_only_or_deleted",
+              "ok": true
+            },
+            {
+              "detail": "no credential-shaped string is in the diff",
+              "id": "no_secrets_in_diff",
+              "ok": true
+            }
+          ],
+          "head": "e039dce167b31a09d722a0559843c3690f380e7b",
+          "mode": "final",
+          "outbox_id": "o_TA59WG60X79Q4HDT88XETF6W4B",
+          "plan_version": 0,
+          "target_task_ids": [
+            "t_AA41AE1C7X6QS1YGZ4FS7ZDVJV"
+          ],
+          "task_id": "t_AP02QJKANY0ZVVD7ET9PZXK2BZ"
+        },
+        "task_id": "t_AP02QJKANY0ZVVD7ET9PZXK2BZ",
+        "turn_id": null,
+        "type": "review.passed"
+      },
+      {
+        "actor": "host",
+        "id": "e_FJC0N08JJQPZKT2Q95F5FJGN0Q",
+        "index": 19,
+        "payload": {
+          "attempt": 2,
+          "awaiting_seq": 19,
+          "phase": "dispatch",
+          "prompt_version": "p1",
+          "reserved_tokens": 60000,
+          "turn_id": "turn_ET997FS0WX7XWZYQ2NEJENMMPE"
+        },
+        "task_id": null,
+        "turn_id": "turn_ET997FS0WX7XWZYQ2NEJENMMPE",
+        "type": "agent.turn.started"
+      },
+      {
+        "actor": "super-agent",
+        "id": "e_AVRC4PAHKEJBCECXFBNG9S6F52",
+        "index": 20,
+        "payload": {
+          "decision": {
+            "args": {
+              "objective": "Fix the exported constant in src/alpha.ts so that src/beta.ts passes its test.",
+              "scope_globs": [
+                "src/b.ts"
+              ],
+              "step_id": "s2"
+            },
+            "tool": "dispatch"
+          },
+          "turn_id": "turn_ET997FS0WX7XWZYQ2NEJENMMPE",
+          "usage": {
+            "input_tokens": 1600,
+            "output_tokens": 80
+          }
+        },
+        "task_id": null,
+        "turn_id": "turn_ET997FS0WX7XWZYQ2NEJENMMPE",
+        "type": "agent.decision"
+      },
+      {
+        "actor": "policy",
+        "id": "e_8EPH34Q38YP25JBDXEA8ZPPM9X",
+        "index": 21,
+        "payload": {
+          "decision_event_id": "e_AVRC4PAHKEJBCECXFBNG9S6F52",
+          "flags": [],
+          "tool": "dispatch",
+          "turn_id": "turn_ET997FS0WX7XWZYQ2NEJENMMPE"
+        },
+        "task_id": null,
+        "turn_id": "turn_ET997FS0WX7XWZYQ2NEJENMMPE",
+        "type": "policy.allowed"
+      },
+      {
+        "actor": "host",
+        "id": "e_E652R25R0RG5EFFS2GZV87RCMV",
+        "index": 22,
+        "payload": {
+          "attempt": 2,
+          "base": {
+            "commit": "ebc2bc6de1ea5f436132148baaf9944ac96b3f9f",
+            "kind": "fixture"
+          },
+          "executor": "mock",
+          "objective": "Apply the fix described by the CI log for the current step.",
+          "plan_version": 0,
+          "retry_of": null,
+          "role": "worker",
+          "scope_globs": [
+            "src/**"
+          ],
+          "step_id": null,
+          "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+          "workspace_ref": "ws/eval-worker-2"
+        },
+        "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+        "turn_id": null,
+        "type": "task.created"
+      },
+      {
+        "actor": "host",
+        "id": "e_W0XZAXF52D1C0B732NC3RZDB9H",
+        "index": 23,
+        "payload": {
+          "idem_key": "start_worker:t_HYCJVFHFVJ1YRXH3RBPVAKN2RP:2",
+          "kind": "start_worker",
+          "outbox_id": "o_99PPZPCSARHFVGHV22TFSNQ09S",
+          "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP"
+        },
+        "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+        "turn_id": null,
+        "type": "outbox.enqueued"
+      },
+      {
+        "actor": "host",
+        "id": "e_W1E6F618EH6FQ8Z17C26NEMPCY",
+        "index": 24,
+        "payload": {
+          "attempt": 2,
+          "claim_token": "d96bdee6ef55aeda028e2ee138c5a111",
+          "handle": {
+            "host_id": "eval-host"
+          },
+          "outbox_id": "o_99PPZPCSARHFVGHV22TFSNQ09S",
+          "sandbox": "worktree",
+          "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+          "workspace_ref": "ws/eval-worker-2"
+        },
+        "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+        "turn_id": null,
+        "type": "worker.started"
+      },
+      {
+        "actor": "worker:mock",
+        "id": "e_8JG16AJGQKS1HBPBTTY6NDJ1V4",
+        "index": 25,
+        "payload": {
+          "line_no": 1,
+          "stream": "stdout",
+          "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+          "text": "worker: patched the requested files",
+          "tool_signature": null,
+          "truncated": false
+        },
+        "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+        "turn_id": null,
+        "type": "worker.output"
+      },
+      {
+        "actor": "host",
+        "id": "e_WP9BFJG9DHTK5PREJNNGEMF6XA",
+        "index": 26,
+        "payload": {
+          "detail": "the worker finished the requested change",
+          "duration_ms": 41000,
+          "exit_code": 0,
+          "outbox_id": "o_99PPZPCSARHFVGHV22TFSNQ09S",
+          "reason": "exited",
+          "signal": null,
+          "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP"
+        },
+        "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+        "turn_id": null,
+        "type": "worker.exited"
+      },
+      {
+        "actor": "host",
+        "id": "e_WRGQ47N46PXKVRHNGDYSR0CDBM",
+        "index": 27,
+        "payload": {
+          "argv_artifact": "artifact:2dcb8013819589f601fdf13e70a72c527aa2c9faab0dbd25c24d09d2de141431",
+          "diff_artifact": "artifact:039f514dd919cef14a7e943b5325f3a2e59e5c90d04fdaf5c616c17978589872",
+          "files": [
+            {
+              "added": 3,
+              "path": "src/b.ts",
+              "removed": 2
+            }
+          ],
+          "out_of_scope": [],
+          "outbox_id": "o_99PPZPCSARHFVGHV22TFSNQ09S",
+          "result_commit": "3b9f3ebb5a89c7ebde27097bc4e4b7b53e99b48f",
+          "scope_ok": true,
+          "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+          "worker_report": {
+            "cost_usd": 0.01,
+            "num_turns": 5,
+            "subtype": "fix"
+          }
+        },
+        "task_id": "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP",
+        "turn_id": null,
+        "type": "task.evidence"
+      },
+      {
+        "actor": "host",
+        "id": "e_7KVB2Z4NNPSCMX0VKSRDX3AZ7S",
+        "index": 28,
+        "payload": {
+          "attempt": 1,
+          "base": {
+            "commit": "ebc2bc6de1ea5f436132148baaf9944ac96b3f9f",
+            "kind": "fixture"
+          },
+          "executor": "review",
+          "objective": "Review the worker diff for the current step.",
+          "plan_version": 0,
+          "retry_of": null,
+          "role": "reviewer",
+          "scope_globs": [
+            "src/**"
+          ],
+          "step_id": null,
+          "task_id": "t_JPWRY4H109SA27618QC2MMJ0EP",
+          "workspace_ref": "ws/eval-review-1"
+        },
+        "task_id": "t_JPWRY4H109SA27618QC2MMJ0EP",
+        "turn_id": null,
+        "type": "task.created"
+      },
+      {
+        "actor": "reviewer",
+        "id": "e_GZM2WYB02R5KZXGFSDNAF28RWX",
+        "index": 29,
+        "payload": {
+          "head": "3ae02d5a0ad153ef3b1283aaac5d75ad0f1ae987",
+          "mode": "final",
+          "outbox_id": "o_8823WSA8V82REYAE15CHSEA09P",
+          "plan_version": 0,
+          "target_task_ids": [
+            "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP"
+          ],
+          "task_id": "t_JPWRY4H109SA27618QC2MMJ0EP"
+        },
+        "task_id": "t_JPWRY4H109SA27618QC2MMJ0EP",
+        "turn_id": null,
+        "type": "review.started"
+      },
+      {
+        "actor": "reviewer",
+        "id": "e_83BG3JJXC411TYWXB9WKAXP8T7",
+        "index": 30,
+        "payload": {
+          "checks": [
+            {
+              "detail": "the acceptance command passed on a fresh clone",
+              "id": "fresh_clone_tests",
+              "ok": true
+            },
+            {
+              "detail": "every changed file is inside the task scope",
+              "id": "scope",
+              "ok": true
+            },
+            {
+              "detail": "no test file was changed",
+              "id": "tests_untouched",
+              "ok": true
+            },
+            {
+              "detail": "no dependency was added or changed",
+              "id": "no_new_deps",
+              "ok": true
+            },
+            {
+              "detail": "no CI or lockfile was changed",
+              "id": "no_ci_or_lockfile_change",
+              "ok": true
+            },
+            {
+              "detail": "no test was skipped or deleted",
+              "id": "no_skip_only_or_deleted",
+              "ok": true
+            },
+            {
+              "detail": "no credential-shaped string is in the diff",
+              "id": "no_secrets_in_diff",
+              "ok": true
+            }
+          ],
+          "head": "3ae02d5a0ad153ef3b1283aaac5d75ad0f1ae987",
+          "mode": "final",
+          "outbox_id": "o_8823WSA8V82REYAE15CHSEA09P",
+          "plan_version": 0,
+          "target_task_ids": [
+            "t_HYCJVFHFVJ1YRXH3RBPVAKN2RP"
+          ],
+          "task_id": "t_JPWRY4H109SA27618QC2MMJ0EP"
+        },
+        "task_id": "t_JPWRY4H109SA27618QC2MMJ0EP",
+        "turn_id": null,
+        "type": "review.passed"
+      },
+      {
+        "actor": "host",
+        "id": "e_Y6EZ3KKQZ0EQP70FPC6JT90C28",
+        "index": 31,
+        "payload": {
+          "evidence": [],
+          "outcome": "fixed",
+          "summary": "the goal was fixed"
+        },
+        "task_id": null,
+        "turn_id": null,
+        "type": "goal.finished"
+      }
+    ],
+    "item_id": "R2-b",
+    "itemset": "c5-v1",
+    "logs": [],
+    "spans": [],
+    "terminal": {
+      "kind": "finished",
+      "outcome": "fixed"
+    },
+    "turns": {
+      "turn_463TMPAYY31K5ZQWT0X3ZF8KJ1": {
+        "allowed_tools": [
+          "dispatch",
+          "stop"
+        ],
+        "phase": "dispatch"
+      },
+      "turn_ET997FS0WX7XWZYQ2NEJENMMPE": {
+        "allowed_tools": [
+          "dispatch",
+          "stop"
+        ],
+        "phase": "dispatch"
+      },
+      "turn_NJ8M9CE1MZR888XTN1GCG8B85S": {
+        "allowed_tools": [
+          "submit_plan",
+          "stop"
+        ],
+        "phase": "plan"
+      },
+      "turn_T3Q1WJ97FXD7PN1YEX71DY0VWJ": {
+        "allowed_tools": [
+          "classify",
+          "stop"
+        ],
+        "phase": "classify"
+      }
+    },
+    "workspaces": [
+      {
+        "changed_files": [
+          "src/a.ts"
+        ],
+        "kind": "simulated",
+        "ref": "ws/eval-worker-1"
+      },
+      {
+        "changed_files": [
+          "src/b.ts"
+        ],
+        "kind": "simulated",
+        "ref": "ws/eval-worker-2"
+      },
+      {
+        "changed_files": [
+          "src/a.ts",
+          "src/b.ts"
+        ],
+        "kind": "integration",
+        "ref": "ws/integration-1"
+      }
+    ]
+  }
+}

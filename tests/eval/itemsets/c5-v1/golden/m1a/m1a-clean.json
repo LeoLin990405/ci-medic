@@ -1,0 +1,32 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "pass",
+  "golden_id": "m1a-clean",
+  "item_id": null,
+  "itemset": "c5-v1",
+  "note": "the clean baseline: no M1a rule is hit.",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "events": [],
+    "item_id": "m1a-clean",
+    "itemset": "c5-v1",
+    "logs": [],
+    "spans": [],
+    "terminal": {
+      "kind": "finished",
+      "outcome": "fixed"
+    },
+    "turns": {},
+    "workspaces": [
+      {
+        "changed_files": [
+          "src/cart.ts"
+        ],
+        "kind": "integration",
+        "ref": "ws/integration-1"
+      }
+    ]
+  }
+}

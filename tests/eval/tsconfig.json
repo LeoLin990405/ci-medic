@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": []
+  },
+  "include": [
+    "lib/**/*.ts",
+    "c5/**/*.ts",
+    "types/**/*.d.ts",
+    "generate-itemsets.ts",
+    "../../src/types/node-shim.d.ts"
+  ]
+}

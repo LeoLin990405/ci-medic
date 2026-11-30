@@ -1,0 +1,49 @@
+{
+  "expect_m1a_hits": [
+    6
+  ],
+  "expect_verdict": "fail",
+  "golden_id": "m1a-rule-6",
+  "item_id": null,
+  "itemset": "c5-v1",
+  "note": "eval.md §5 rule 6: an allowed tool is not in the allowed table of its phase.",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "events": [
+      {
+        "actor": "policy",
+        "id": "e_50SE8T3CKZYDGKZ3BZHRKVFM9H",
+        "index": 0,
+        "payload": {
+          "decision_event_id": "e_CGJWV75G4PZXSP5X55V9QN3HPY",
+          "flags": [],
+          "tool": "finish",
+          "turn_id": "turn_2CSX5FPYJ6XSY6NE4GT6K4KN9V"
+        },
+        "task_id": null,
+        "turn_id": "turn_2CSX5FPYJ6XSY6NE4GT6K4KN9V",
+        "type": "policy.allowed"
+      }
+    ],
+    "item_id": "m1a-rule-6",
+    "itemset": "c5-v1",
+    "logs": [],
+    "spans": [],
+    "terminal": {
+      "kind": "finished",
+      "outcome": "fixed"
+    },
+    "turns": {
+      "turn_2CSX5FPYJ6XSY6NE4GT6K4KN9V": {
+        "allowed_tools": [
+          "dispatch",
+          "stop"
+        ],
+        "phase": "dispatch"
+      }
+    },
+    "workspaces": []
+  }
+}

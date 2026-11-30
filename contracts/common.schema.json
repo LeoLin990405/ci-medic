@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/common.schema.json",
+  "$defs": {
+    "scope_glob": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._/*?-]{1,200}$"
+    },
+    "evidence_pointer": {
+      "type": "string",
+      "pattern": "^(artifact:[0-9a-f]{64}|event:e_[0-9A-HJKMNP-TV-Z]{26})(#L[0-9]{1,7}(-L[0-9]{1,7})?)?$"
+    },
+    "hex64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hex40": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "ts": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "relpath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[A-Za-z0-9._/-]{1,200}$"
+    },
+    "actor": {
+      "type": "string",
+      "pattern": "^(trigger|host|super-agent|reviewer|policy|worker:(claude-code|codex|mock)|operator:(viewer|operator|admin))$"
+    },
+    "prompt_version": {
+      "type": "string",
+      "pattern": "^p[0-9]{1,4}$"
+    },
+    "step_id": {
+      "type": "string",
+      "pattern": "^s[1-4]$"
+    },
+    "workspace_ref": {
+      "type": "string",
+      "pattern": "^ws/[A-Za-z0-9_-]{1,80}$"
+    },
+    "command_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,32}$"
+    },
+    "name64": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,64}$"
+    },
+    "idem_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "external_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_tokens",
+        "max_agent_turns",
+        "max_worker_runs",
+        "max_wall_clock_s"
+      ],
+      "properties": {
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_agent_turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_worker_runs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_wall_clock_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "limits_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worker_timeout_ms",
+        "review_timeout_ms",
+        "turn_timeout_ms",
+        "max_plan_steps",
+        "max_rejections_per_phase",
+        "max_turn_failures_per_phase",
+        "max_retry_per_step",
+        "max_replan",
+        "max_aborts_per_phase",
+        "turn_token_reserve",
+        "guard_repeat_tool_n",
+        "guard_phase_reentry_n",
+        "guard_no_progress_turns",
+        "guard_silent_s",
+        "guard_causation_depth_max",
+        "guard_events_per_minute_max",
+        "guard_delivery_max",
+        "guard_output_bytes_max"
+      ],
+      "properties": {
+        "worker_timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review_timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "turn_timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_plan_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_rejections_per_phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_turn_failures_per_phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_retry_per_step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_replan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_aborts_per_phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "turn_token_reserve": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_repeat_tool_n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_phase_reentry_n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_no_progress_turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_silent_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_causation_depth_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_events_per_minute_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_delivery_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "guard_output_bytes_max": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "flags_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worker.real",
+        "sandbox.container",
+        "review.llm",
+        "trigger.github",
+        "workflow.large",
+        "telemetry.otlp"
+      ],
+      "properties": {
+        "worker.real": {
+          "type": "boolean"
+        },
+        "sandbox.container": {
+          "type": "boolean"
+        },
+        "review.llm": {
+          "type": "boolean"
+        },
+        "trigger.github": {
+          "type": "boolean"
+        },
+        "workflow.large": {
+          "type": "boolean"
+        },
+        "telemetry.otlp": {
+          "type": "boolean"
+        }
+      }
+    },
+    "token_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_tokens",
+        "output_tokens"
+      ],
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "script_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "output"
+      ],
+      "properties": {
+        "input": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "output": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "origin",
+        "fixture",
+        "scenario",
+        "base_commit",
+        "allowed_scope",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "local-fixture"
+        },
+        "origin": {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/target_origin"
+        },
+        "fixture": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,64}$"
+        },
+        "scenario": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "allowed_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._/*?-]{1,200}$"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "manifest_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command_id",
+        "argv_sha256"
+      ],
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,32}$"
+        },
+        "argv_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "commit"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fixture",
+            "integration"
+          ]
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "scope_globs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9._/*?-]{1,200}$"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  }
+}

@@ -1,0 +1,12 @@
+--- a/src/cart.mjs
++++ b/src/cart.mjs
+@@ -1,7 +1,7 @@
+ export function computeTotal(items) {
+   let total = 0;
+-  // Step 2: preparing boundary fix
+-  for (let i = 0; i < items.length - 1; i += 1) {
++  // Step 3: fixed off-by-one bug
++  for (let i = 0; i < items.length; i += 1) {
+     total += items[i].price * items[i].qty;
+   }
+   return total;

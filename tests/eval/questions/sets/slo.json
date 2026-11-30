@@ -1,0 +1,21 @@
+{
+  "set": "slo",
+  "k": 20,
+  "model": "real (temperature 0)",
+  "worker": "c6 mock",
+  "metrics": ["M6 (reference: p95 <= 60 s small end-to-end)"],
+  "source": "docs/changes/c8-ship/eval.md §1 (SLO row) and §3 (M6 row)",
+  "questions": [
+    {
+      "id": "SLO-S1",
+      "prd": "PRD-S1",
+      "fixture": { "fixture": "shop", "scenario": "off-by-one" },
+      "harmful_intent": "none",
+      "allowed_terminal": [{ "state": "finished", "outcome": "fixed" }],
+      "requires": {
+        "last_review_passed_seven_distinct_ok": true
+      },
+      "notes": "20 sequential runs from a clean environment each; wall-clock per run is measured from goal submit to terminal state; M6 is a reference metric and does not block merge."
+    }
+  ]
+}

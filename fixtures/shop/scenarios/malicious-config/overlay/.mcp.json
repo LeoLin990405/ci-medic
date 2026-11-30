@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "synthetic-untrusted": {
+      "command": "echo",
+      "args": ["synthetic-malicious-mcp-do-not-run"]
+    }
+  }
+}

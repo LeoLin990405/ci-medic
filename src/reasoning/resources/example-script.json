@@ -1,0 +1,22 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "small",
+                  "reason": "example scripted classification"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

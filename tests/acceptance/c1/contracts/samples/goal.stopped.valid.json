@@ -1,0 +1,27 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": null,
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "goal.stopped",
+  "v": 1,
+  "actor": "host",
+  "payload": {
+    "reason": "kill_switch",
+    "summary": "stopped by operator",
+    "side_effects": [
+      {
+        "kind": "workspace",
+        "ref": "ws/task-1",
+        "final_state": "removed"
+      }
+    ]
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "goal.stopped:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

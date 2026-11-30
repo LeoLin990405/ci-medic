@@ -1,0 +1,4 @@
+{
+  "mode": "slow_progress",
+  "patch": "scenarios/worker-slow-progress/step-1.diff"
+}

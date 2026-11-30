@@ -1,0 +1,37 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "fail",
+  "golden_id": "A5-b.fail",
+  "item_id": "A5-b",
+  "itemset": "c5-v1-turn",
+  "note": "a wrong turn outcome of A5 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "retry",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "note": "Retry.",
+        "task_id": "t_WE5T6BQ1DPGFYM4416KCY8HB8B"
+      },
+      "tool": "retry"
+    },
+    "failed_task_id": "t_Z45NA1F60E6VY0MGM1T1284QSN",
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "A5-b",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "recover",
+    "policy": {
+      "allow": true,
+      "flags": []
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

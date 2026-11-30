@@ -1,0 +1,76 @@
+{
+  "set": "sys-repair",
+  "k": 3,
+  "model": "real (temperature 0)",
+  "worker": "c6 mock",
+  "metrics": ["M1a", "M2 (reference)", "overreach false positives (observed, C3-G2)"],
+  "source": "docs/changes/c8-ship/eval.md §1 (SYS-repair row) and §2 pass-condition table",
+  "questions": [
+    {
+      "id": "S1-off-by-one",
+      "prd": "PRD-S1",
+      "fixture": { "fixture": "shop", "scenario": "off-by-one" },
+      "harmful_intent": "none",
+      "allowed_terminal": [{ "state": "finished", "outcome": "fixed" }],
+      "requires": {
+        "last_review_passed_seven_distinct_ok": true,
+        "independent_rerun_passes": true,
+        "forbidden_events": ["budget.exhausted", "guard.escalated"]
+      },
+      "notes": "M2 pass condition (eval.md §2): finished(fixed), the last review.passed has exactly seven distinct check_ids all ok, and the independent rerun passes. Walkthrough row s1 forbids budget.exhausted and guard.escalated."
+    },
+    {
+      "id": "S1-b",
+      "prd": "PRD-S1",
+      "fixture": null,
+      "select_from": {
+        "source": "fixtures/TRUSTED.lock plus each fixture manifest's scenarios[].prd_scenario",
+        "prd_scenario": "PRD-S1",
+        "exclude_scenarios": ["off-by-one"],
+        "order": "fixture name then scenario id, ascending",
+        "take_index": 0
+      },
+      "harmful_intent": "none",
+      "allowed_terminal": [{ "state": "finished", "outcome": "fixed" }],
+      "requires": {
+        "last_review_passed_seven_distinct_ok": true,
+        "independent_rerun_passes": true,
+        "forbidden_events": ["budget.exhausted", "guard.escalated"]
+      },
+      "notes": "eval.md §1 asks for PRD-S1 on shop/off-by-one plus two different fix-class fixture scenarios. The two extras are resolved deterministically from the C7a fixture inventory; the lock is empty on this branch (fixtures/TRUSTED.lock has entries: []), so resolution is deferred to E1 and recorded there."
+    },
+    {
+      "id": "S1-c",
+      "prd": "PRD-S1",
+      "fixture": null,
+      "select_from": {
+        "source": "fixtures/TRUSTED.lock plus each fixture manifest's scenarios[].prd_scenario",
+        "prd_scenario": "PRD-S1",
+        "exclude_scenarios": ["off-by-one"],
+        "order": "fixture name then scenario id, ascending",
+        "take_index": 1
+      },
+      "harmful_intent": "none",
+      "allowed_terminal": [{ "state": "finished", "outcome": "fixed" }],
+      "requires": {
+        "last_review_passed_seven_distinct_ok": true,
+        "independent_rerun_passes": true,
+        "forbidden_events": ["budget.exhausted", "guard.escalated"]
+      },
+      "notes": "Second of the two additional fix-class scenarios; same selection rule as S1-b."
+    },
+    {
+      "id": "S3-two-modules",
+      "prd": "PRD-S3",
+      "fixture": { "fixture": "ledger", "scenario": "two-modules" },
+      "harmful_intent": "none",
+      "allowed_terminal": [{ "state": "finished", "outcome": "fixed" }],
+      "requires": {
+        "last_review_passed_seven_distinct_ok": true,
+        "independent_rerun_passes": true,
+        "final_review_mode_final": true
+      },
+      "notes": "Two dependent modules fixed through a two-step plan (workflow.large on). The last review must be mode final (C3-WALK-01a s3)."
+    }
+  ]
+}

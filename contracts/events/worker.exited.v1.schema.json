@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/worker.exited.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "outbox_id",
+    "exit_code",
+    "signal",
+    "reason",
+    "duration_ms",
+    "detail"
+  ],
+  "properties": {
+    "task_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+    },
+    "outbox_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/outbox_id"
+    },
+    "exit_code": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "signal": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^SIG[A-Z0-9]{1,10}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/worker_exit_reason"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "detail": {
+      "type": "string",
+      "x-text": true,
+      "x-max-bytes": 2048
+    }
+  }
+}

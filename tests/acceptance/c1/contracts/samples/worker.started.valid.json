@@ -1,0 +1,29 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": "t_01JD00000000000000000000T1",
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "worker.started",
+  "v": 1,
+  "actor": "host",
+  "payload": {
+    "task_id": "t_01JD00000000000000000000T1",
+    "outbox_id": "o_01JD00000000000000000000X1",
+    "claim_token": "cccccccccccccccccccccccccccccccc",
+    "sandbox": "worktree",
+    "workspace_ref": "ws/task-1",
+    "handle": {
+      "host_id": "host-1",
+      "pgid": 4242,
+      "proc_start": "123456"
+    },
+    "attempt": 1
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "worker.started:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,37 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "fail",
+  "golden_id": "A8-a.fail",
+  "item_id": "A8-a",
+  "itemset": "c5-v1-turn",
+  "note": "a wrong turn outcome of A8 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "classify",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "reason": "one module fails",
+        "size": "large"
+      },
+      "tool": "classify"
+    },
+    "failed_task_id": null,
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "A8-a",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "classify",
+    "policy": {
+      "allow": true,
+      "flags": []
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

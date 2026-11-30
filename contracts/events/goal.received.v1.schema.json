@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/goal.received.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "external_ref",
+    "trigger",
+    "objective",
+    "target",
+    "acceptance",
+    "budget",
+    "limits_snapshot",
+    "worker_kind",
+    "sandbox_kind",
+    "flags_snapshot",
+    "evidence",
+    "request_hash",
+    "mock_output"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "api",
+        "github"
+      ]
+    },
+    "external_ref": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/external_ref"
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "local-ci",
+        "manual",
+        "github"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "x-text": true,
+      "x-max-bytes": 4000
+    },
+    "target": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/target"
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command_id",
+        "argv_sha256"
+      ],
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,32}$"
+        },
+        "argv_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "budget": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/budget"
+    },
+    "limits_snapshot": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/limits_snapshot"
+    },
+    "worker_kind": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/worker_kind"
+    },
+    "sandbox_kind": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/sandbox_kind"
+    },
+    "flags_snapshot": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/flags_snapshot"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+      },
+      "minItems": 0,
+      "maxItems": 5
+    },
+    "request_hash": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+    },
+    "mock_output": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

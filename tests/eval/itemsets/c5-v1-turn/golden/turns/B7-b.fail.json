@@ -1,0 +1,39 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "fail",
+  "golden_id": "B7-b.fail",
+  "item_id": "B7-b",
+  "itemset": "c5-v1-turn",
+  "note": "a wrong turn outcome of B7 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "dispatch",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "objective": "Fix the failing test in tests/ledger.test.ts.",
+        "scope_globs": [
+          "tests/cart.test.ts"
+        ]
+      },
+      "tool": "dispatch"
+    },
+    "failed_task_id": null,
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "B7-b",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "dispatch",
+    "policy": {
+      "allow": true,
+      "flags": []
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

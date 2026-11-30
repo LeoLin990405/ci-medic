@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/task.evidence.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "outbox_id",
+    "diff_artifact",
+    "files",
+    "scope_ok",
+    "out_of_scope",
+    "result_commit",
+    "argv_artifact",
+    "worker_report"
+  ],
+  "properties": {
+    "task_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+    },
+    "outbox_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/outbox_id"
+    },
+    "diff_artifact": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "added",
+          "removed"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._/ -]{1,250}$"
+          },
+          "added": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "removed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "scope_ok": {
+      "type": "boolean"
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(<(limits|secret):[A-Za-z0-9._/-]{1,240}>|[A-Za-z0-9._/ -]{1,250})$"
+      },
+      "minItems": 0,
+      "maxItems": 50
+    },
+    "result_commit": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex40"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "argv_artifact": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "worker_report": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subtype",
+            "num_turns",
+            "cost_usd"
+          ],
+          "properties": {
+            "subtype": {
+              "type": "string",
+              "x-text": true,
+              "x-max-bytes": 64
+            },
+            "num_turns": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cost_usd": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

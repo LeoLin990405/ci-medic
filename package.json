@@ -1,0 +1,51 @@
+{
+  "name": "cimedic",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.13.1 <27"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "start": "exec node --experimental-strip-types src/main.ts",
+    "cli": "node --env-file-if-exists=.env src/cli-main.ts",
+    "cimedic": "node src/cli-main.ts",
+    "fixtures:lock": "node scripts/fixtures-lock.mjs",
+    "gen:types": "node scripts/gen-types.mjs",
+    "migrate": "node --experimental-strip-types src/migrate-main.ts",
+    "scenario:coverage": "node scripts/scenario-coverage.mjs",
+    "trap:check": "node scripts/trap-check.mjs",
+    "setup": "node scripts/setup.mjs",
+    "quickstart": "node scripts/quickstart.mjs",
+    "docs:check": "node scripts/docs-check.mjs",
+    "runbook:drill": "node scripts/runbook-drill.mjs",
+    "onboarding:check": "node scripts/onboarding-check.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "eval:c5": "node --import ./tests/eval/c5/register-eval.mjs tests/eval/c5/run.ts",
+    "eval:c5:calibrate": "node --experimental-strip-types tests/eval/c5/calibrate.ts",
+    "eval": "node --import ./tests/eval/harness/register.mjs tests/eval/harness/main.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.6.1",
+    "@earendil-works/pi-ai": "1.6.1",
+    "@openfeature/core": "1.12.0",
+    "@openfeature/server-sdk": "1.23.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "fastify": "5.12.8",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "ulid": "3.0.2",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.83.0",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.15.0",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

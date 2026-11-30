@@ -1,0 +1,2156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/envelope.v1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "goal.received"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/goal.received.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "agent.turn.started"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/agent.turn.started.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "agent.tool.called"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/agent.tool.called.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "agent.tool.returned"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/agent.tool.returned.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "agent.decision"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/agent.decision.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "agent.turn.failed"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/agent.turn.failed.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "policy.allowed"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/policy.allowed.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "policy.rejected"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/policy.rejected.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "task.created"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/task.created.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "outbox.enqueued"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/outbox.enqueued.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "outbox.dead"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/outbox.dead.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "worker.started"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/worker.started.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "worker.output"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/worker.output.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "worker.progress"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/worker.progress.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "worker.exited"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/worker.exited.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "task.evidence"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/task.evidence.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "review.started"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/review.started.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "review.passed"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/review.passed.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "review.rejected"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/review.rejected.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "timer.fired"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/timer.fired.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "budget.exhausted"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/budget.exhausted.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "guard.escalated"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/guard.escalated.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "operator.kill"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/operator.kill.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "goal.finished"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/goal.finished.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "goal_id",
+        "goal_seq",
+        "id",
+        "ts",
+        "task_id",
+        "causation_id",
+        "type",
+        "v",
+        "actor",
+        "payload",
+        "payload_sha256",
+        "idem_key",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "goal_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "goal_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+        },
+        "ts": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "causation_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/event_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/actor"
+        },
+        "payload_sha256": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "idem_key": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/idem_key"
+        },
+        "prev_hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "hash": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        "type": {
+          "const": "goal.stopped"
+        },
+        "payload": {
+          "$ref": "https://cimedic.local/contracts/events/goal.stopped.v1.schema.json"
+        }
+      }
+    }
+  ]
+}

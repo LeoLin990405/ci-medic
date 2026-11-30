@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/worker.started.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "outbox_id",
+    "claim_token",
+    "sandbox",
+    "workspace_ref",
+    "handle",
+    "attempt"
+  ],
+  "properties": {
+    "task_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+    },
+    "outbox_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/outbox_id"
+    },
+    "claim_token": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "sandbox": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/sandbox_kind"
+    },
+    "workspace_ref": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/workspace_ref"
+    },
+    "handle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host_id"
+      ],
+      "properties": {
+        "host_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,64}$"
+        },
+        "container_name": {
+          "type": "string",
+          "pattern": "^cimedic-[a-z0-9-]{1,80}$"
+        },
+        "pgid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "proc_start": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        }
+      }
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  }
+}

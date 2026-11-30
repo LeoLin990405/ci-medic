@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/goal.stopped.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reason",
+    "summary",
+    "side_effects"
+  ],
+  "properties": {
+    "reason": {
+      "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/stop_reason"
+    },
+    "summary": {
+      "type": "string",
+      "x-text": true,
+      "x-max-bytes": 4000
+    },
+    "side_effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "ref",
+          "final_state"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "workspace",
+              "container",
+              "process_group"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9:_./-]{1,120}$"
+          },
+          "final_state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "terminating",
+              "exited",
+              "removed",
+              "retained",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 20
+    }
+  }
+}

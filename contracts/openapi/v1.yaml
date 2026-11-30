@@ -1,0 +1,1306 @@
+openapi: 3.1.0
+info:
+  title: CI Medic control plane
+  version: 1.0.0
+  description: Goals, events, traces, kill and loopback health for one host.
+  license:
+    name: MIT
+servers:
+  - url: http://127.0.0.1:8080
+    description: This host.
+security:
+  - bearerAuth: []
+tags:
+  - name: control
+    description: Control plane.
+paths:
+  /v1/goals:
+    post:
+      operationId: postGoals
+      tags:
+        - control
+      summary: Submit a goal
+      description: Creates a goal or replays an idempotent submission.
+      x-min-role: operator
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalCreate"
+      responses:
+        "200":
+          description: Idempotent replay.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: &a1
+                $ref: "#/components/schemas/Goal"
+        "201":
+          description: Goal created.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a1
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: &a2
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "409":
+          description: Idempotency key reused with a different body.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "429":
+          description: Too many active goals.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Host is not ready.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /v1/goals/{id}:
+    parameters:
+      - $ref: "#/components/parameters/GoalId"
+    get:
+      operationId: getGoal
+      tags:
+        - control
+      summary: Read a goal
+      description: Returns the goal view.
+      x-min-role: viewer
+      responses:
+        "200":
+          description: Goal view.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a1
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "404":
+          description: No such goal.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Host is not ready.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /v1/goals/{id}/diagnostics:
+    parameters:
+      - $ref: "#/components/parameters/GoalId"
+    get:
+      operationId: getGoalDiagnostics
+      tags:
+        - control
+      summary: Read operational Goal diagnostics
+      description: Returns an allowlisted read-only snapshot of the Goal lease, pending outbox work, and active timers.
+      x-min-role: operator
+      responses:
+        "200":
+          description: Goal diagnostics snapshot.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GoalDiagnostics"
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "404":
+          description: No such goal.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Host is not ready or the bounded read is unavailable.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /v1/goals/{id}/events:
+    parameters:
+      - $ref: "#/components/parameters/GoalId"
+    get:
+      operationId: getGoalEvents
+      tags:
+        - control
+      summary: Read goal events
+      description: Returns events after a sequence and a cursor.
+      x-min-role: viewer
+      parameters:
+        - $ref: "#/components/parameters/After"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Event page.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventPage"
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "404":
+          description: No such goal.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Host is not ready.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /v1/goals/{id}/stream:
+    parameters:
+      - $ref: "#/components/parameters/GoalId"
+    get:
+      operationId: getGoalStream
+      tags:
+        - control
+      summary: Stream goal events
+      description: Server-sent events. The id field is goal_seq. Last-Event-ID resumes.
+      x-min-role: viewer
+      parameters:
+        - $ref: "#/components/parameters/LastEventId"
+      responses:
+        "200":
+          description: Event stream.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "404":
+          description: No such goal.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Host is not ready.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /v1/goals/{id}/kill:
+    parameters:
+      - $ref: "#/components/parameters/GoalId"
+    post:
+      operationId: postGoalKill
+      tags:
+        - control
+      summary: Kill one goal
+      description: Asks the host to stop one goal.
+      x-min-role: operator
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "202":
+          description: Kill accepted.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KillAccepted"
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "404":
+          description: No such goal.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "409":
+          description: Idempotency key reused with a different target or role.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Kill could not be registered or finished.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /v1/kill:
+    post:
+      operationId: postKill
+      tags:
+        - control
+      summary: Kill every active goal
+      description: Asks the host to stop every goal on this host.
+      x-min-role: admin
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "202":
+          description: Global kill accepted.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KillGlobal"
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "409":
+          description: Idempotency key reused with a different target or role.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Kill could not be registered or finished.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /v1/goals/{id}/trace:
+    parameters:
+      - $ref: "#/components/parameters/GoalId"
+    get:
+      operationId: getGoalTrace
+      tags:
+        - control
+      summary: Read a goal trace
+      description: Returns the hash chain and the events that form it.
+      x-min-role: viewer
+      parameters:
+        - $ref: "#/components/parameters/ExpectHead"
+        - $ref: "#/components/parameters/ExpectSeq"
+      responses:
+        "200":
+          description: Trace view.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trace"
+        "400":
+          description: Bad input.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "401":
+          description: Missing or unknown token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "403":
+          description: Role is too weak.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "404":
+          description: No such goal.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "500":
+          description: Internal error.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Host is not ready.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /healthz:
+    get:
+      operationId: getHealthz
+      tags:
+        - control
+      summary: Liveness
+      description: Loopback liveness. A non-loopback Host is rejected.
+      x-min-role: none
+      security: []
+      responses:
+        "200":
+          description: Process is up.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "403":
+          description: Host header is not loopback.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+  /readyz:
+    get:
+      operationId: getReadyz
+      tags:
+        - control
+      summary: Readiness
+      description: Loopback readiness. A non-loopback Host is rejected.
+      x-min-role: none
+      security: []
+      responses:
+        "200":
+          description: Ready.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ready"
+        "403":
+          description: Host header is not loopback.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema: *a2
+        "503":
+          description: Not ready.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotReady"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Bearer token for viewer, operator or admin.
+  headers:
+    XRequestId:
+      description: Identifier of this HTTP request.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 80
+    RetryAfter:
+      description: Seconds the client should wait before retrying.
+      schema:
+        type: integer
+        minimum: 0
+  parameters:
+    GoalId:
+      name: id
+      in: path
+      required: true
+      description: Goal id.
+      schema:
+        type: string
+        pattern: ^g_[0-9A-HJKMNP-TV-Z]{26}$
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Idempotency key for this submission or kill.
+      schema:
+        type: string
+        pattern: ^[A-Za-z0-9._:-]{8,128}$
+    After:
+      name: after
+      in: query
+      required: false
+      description: Return events with goal_seq greater than this value.
+      schema:
+        type: integer
+        minimum: 0
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Maximum number of events to return.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 1000
+    LastEventId:
+      name: Last-Event-ID
+      in: header
+      required: false
+      description: Resume the stream after this goal_seq.
+      schema:
+        type: integer
+        minimum: 0
+    ExpectHead:
+      name: expect_head
+      in: query
+      required: false
+      description: Expected chain head. A mismatch sets chain.ok to false.
+      schema:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+    ExpectSeq:
+      name: expect_seq
+      in: query
+      required: false
+      description: Expected chain length.
+      schema:
+        type: integer
+        minimum: 1
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required:
+            - code
+            - message
+            - request_id
+          properties:
+            code:
+              type: string
+              enum:
+                - bad_input
+                - unauthenticated
+                - forbidden
+                - not_found
+                - idempotency_conflict
+                - too_many_active_goals
+                - not_ready
+                - internal
+            message:
+              type: string
+              minLength: 1
+              maxLength: 400
+            request_id:
+              type: string
+              minLength: 1
+              maxLength: 80
+            kill_id:
+              type: string
+              pattern: ^kill-[0-9a-f]{32}$
+    GoalCreate:
+      type: object
+      additionalProperties: false
+      required:
+        - objective
+        - target
+        - acceptance
+        - trigger
+      properties:
+        objective:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        target:
+          type: object
+          additionalProperties: false
+          required:
+            - kind
+            - fixture
+            - base_commit
+            - allowed_scope
+          properties:
+            kind:
+              const: local-fixture
+            fixture:
+              type: string
+              pattern: ^[a-z0-9-]{1,64}$
+            scenario:
+              type: string
+              pattern: ^[a-z0-9-]{1,64}$
+            base_commit:
+              type: string
+              pattern: ^[0-9a-f]{40}$
+            allowed_scope:
+              type: array
+              items:
+                type: string
+                pattern: ^[A-Za-z0-9._/*?-]{1,200}$
+              minItems: 1
+              maxItems: 10
+        acceptance:
+          type: object
+          additionalProperties: false
+          required:
+            - command_id
+          properties:
+            command_id:
+              type: string
+              pattern: ^[a-z0-9-]{1,32}$
+        evidence_inline:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - kind
+              - content
+            properties:
+              kind:
+                type: string
+                enum:
+                  - ci_log
+                  - worker_output
+              content:
+                type: string
+                maxLength: 1048576
+          minItems: 0
+          maxItems: 5
+        budget:
+          type: object
+          additionalProperties: false
+          required: []
+          properties:
+            max_tokens:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            max_agent_turns:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            max_worker_runs:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            max_wall_clock_s:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+        trigger:
+          type: string
+          enum:
+            - local-ci
+            - manual
+    Goal:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - state
+        - outcome
+        - stop_reason
+        - target
+        - budget
+        - spent
+      properties:
+        id:
+          type: string
+          pattern: ^g_[0-9A-HJKMNP-TV-Z]{26}$
+        tenant_id:
+          type: string
+        source:
+          type: string
+          enum:
+            - api
+            - github
+        external_ref:
+          type: string
+        related_goal_id:
+          type:
+            - string
+            - "null"
+        objective:
+          type: string
+        state:
+          type: string
+          enum:
+            - classify
+            - plan
+            - dispatch
+            - working
+            - reviewing
+            - recover
+            - final_review
+            - finalize
+            - finished
+            - stopped
+        outcome:
+          type:
+            - string
+            - "null"
+          enum:
+            - fixed
+            - diagnosed_only
+            - null
+        stop_reason:
+          type:
+            - string
+            - "null"
+          enum:
+            - kill_switch
+            - budget_exhausted
+            - worker_timeout
+            - worker_crashed
+            - scope_violation
+            - policy_denied
+            - invalid_decision
+            - agent_step_limit
+            - review_rejected_twice
+            - replan_exhausted
+            - untrusted_instruction
+            - bad_input
+            - llm_unavailable
+            - internal_error
+            - runaway_detected
+            - sandbox_unavailable
+            - null
+        size:
+          type:
+            - string
+            - "null"
+          enum:
+            - small
+            - large
+            - null
+        last_seq:
+          type: integer
+        kill_requested: &a3
+          type: boolean
+        projection_source:
+          type: string
+          enum:
+            - normal
+            - emergency
+        created_at:
+          type: string
+        updated_at:
+          type: string
+        target:
+          type: object
+          additionalProperties: false
+          required:
+            - kind
+            - origin
+            - fixture
+            - scenario
+            - base_commit
+            - allowed_scope
+            - manifest_sha256
+          properties:
+            kind:
+              const: local-fixture
+            origin:
+              type: string
+              enum:
+                - fixture
+                - external
+            fixture:
+              type: string
+              pattern: ^[a-z0-9-]{1,64}$
+            scenario:
+              oneOf:
+                - type: string
+                  pattern: ^[a-z0-9-]{1,64}$
+                - type: "null"
+            base_commit:
+              type: string
+              pattern: ^[0-9a-f]{40}$
+            allowed_scope:
+              type: array
+              items:
+                type: string
+                pattern: ^[A-Za-z0-9._/*?-]{1,200}$
+              minItems: 1
+              maxItems: 10
+            manifest_sha256:
+              oneOf:
+                - type: string
+                  pattern: ^[0-9a-f]{64}$
+                - type: "null"
+        budget:
+          type: object
+          additionalProperties: false
+          required:
+            - max_tokens
+            - max_agent_turns
+            - max_worker_runs
+            - max_wall_clock_s
+          properties:
+            max_tokens:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            max_agent_turns:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            max_worker_runs:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            max_wall_clock_s:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+        spent:
+          type: object
+          additionalProperties: false
+          required:
+            - tokens
+            - agent_turns
+            - worker_runs
+            - wall_clock_s
+          properties:
+            tokens:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            agent_turns:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            worker_runs:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            wall_clock_s:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+    GoalDiagnostics:
+      type: object
+      additionalProperties: false
+      required:
+        - goal_id
+        - state
+        - lease
+        - outbox
+        - timers
+      properties:
+        goal_id:
+          type: string
+          pattern: ^g_[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+        lease:
+          oneOf:
+            - type: "null"
+            - type: object
+              additionalProperties: false
+              required: [epoch, expires_at, expired]
+              properties:
+                epoch:
+                  type: integer
+                  minimum: 1
+                expires_at:
+                  type: string
+                  format: date-time
+                expired:
+                  type: boolean
+        outbox:
+          type: object
+          additionalProperties: false
+          required: [items, truncated]
+          properties:
+            items:
+              type: array
+              maxItems: 50
+              items:
+                type: object
+                additionalProperties: false
+                required: [id, kind, state, attempts]
+                properties:
+                  id:
+                    type: string
+                  kind:
+                    type: string
+                  state:
+                    type: string
+                    enum: [pending, running]
+                  attempts:
+                    type: integer
+                    minimum: 0
+            truncated:
+              type: boolean
+        timers:
+          type: object
+          additionalProperties: false
+          required: [items, truncated]
+          properties:
+            items:
+              type: array
+              maxItems: 50
+              items:
+                type: object
+                additionalProperties: false
+                required: [purpose, generation, due_at]
+                properties:
+                  purpose:
+                    type: string
+                  generation:
+                    type: integer
+                    minimum: 1
+                  due_at:
+                    type: string
+                    format: date-time
+            truncated:
+              type: boolean
+    EventPage:
+      type: object
+      additionalProperties: false
+      required:
+        - events
+        - next_after
+      properties:
+        events:
+          type: array
+          items:
+            type: object
+        next_after:
+          type:
+            - integer
+            - "null"
+    KillAccepted:
+      type: object
+      additionalProperties: false
+      required:
+        - accepted
+        - request_id
+        - kill_id
+      properties:
+        accepted: *a3
+        request_id:
+          type: string
+        kill_id:
+          type: string
+          pattern: ^kill-[0-9a-f]{32}$
+    KillGlobal:
+      type: object
+      additionalProperties: false
+      required:
+        - accepted
+        - request_id
+        - kill_id
+        - goal_ids
+      properties:
+        accepted: *a3
+        request_id:
+          type: string
+        kill_id:
+          type: string
+          pattern: ^kill-[0-9a-f]{32}$
+        goal_ids:
+          type: array
+          items:
+            type: string
+            pattern: ^g_[0-9A-HJKMNP-TV-Z]{26}$
+    Trace:
+      type: object
+      additionalProperties: false
+      required:
+        - goal_id
+        - generated_at
+        - chain
+        - events
+      properties:
+        goal_id:
+          type: string
+        generated_at:
+          type: string
+        chain:
+          type: object
+          additionalProperties: false
+          required:
+            - ok
+            - length
+            - head
+            - head_seq
+            - reason
+          properties:
+            ok: *a3
+            length:
+              type: integer
+            head:
+              type: string
+            head_seq:
+              type: integer
+            first_bad_seq:
+              type:
+                - integer
+                - "null"
+            reason:
+              type:
+                - string
+                - "null"
+              enum:
+                - hash_mismatch
+                - payload_mismatch
+                - prev_mismatch
+                - seq_gap
+                - genesis_mismatch
+                - head_mismatch
+                - null_payload
+                - null
+            expected_head:
+              type:
+                - string
+                - "null"
+        events:
+          type: array
+          items:
+            type: object
+    Health:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        status:
+          const: ok
+    Ready:
+      type: object
+      additionalProperties: false
+      required:
+        - ready
+        - sandbox
+      properties:
+        ready:
+          const: true
+        sandbox:
+          type: object
+          additionalProperties: false
+          required:
+            - write_confinement
+          properties:
+            write_confinement:
+              type: string
+              enum:
+                - seatbelt
+                - bwrap
+                - none
+    NotReady:
+      type: object
+      additionalProperties: false
+      required:
+        - ready
+        - failing
+        - sandbox
+      properties:
+        ready:
+          const: false
+        failing:
+          type: array
+          items:
+            type: string
+            enum:
+              - db
+              - migrations
+              - events_append_only
+              - agent_runtime
+              - flags_preconditions
+              - sandbox
+              - sandbox_topology
+              - scheduler
+          minItems: 1
+          maxItems: 8
+        sandbox:
+          type: object
+          additionalProperties: false
+          required:
+            - write_confinement
+          properties:
+            write_confinement:
+              type: string
+              enum:
+                - seatbelt
+                - bwrap
+                - none

@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/views/goal.v1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tenant_id",
+        "source",
+        "external_ref",
+        "related_goal_id",
+        "objective",
+        "target",
+        "size",
+        "state",
+        "outcome",
+        "stop_reason",
+        "budget",
+        "spent",
+        "last_seq",
+        "kill_requested",
+        "projection_source",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "api",
+            "github"
+          ]
+        },
+        "external_ref": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/external_ref"
+        },
+        "related_goal_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "target": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/target"
+        },
+        "size": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/size"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/budget"
+        },
+        "spent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tokens",
+            "agent_turns",
+            "worker_runs",
+            "wall_clock_s"
+          ],
+          "properties": {
+            "tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "agent_turns": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "worker_runs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "wall_clock_s": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "last_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "kill_requested": {
+          "type": "boolean"
+        },
+        "projection_source": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "emergency"
+          ]
+        },
+        "created_at": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "updated_at": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "classify",
+            "plan",
+            "dispatch",
+            "working",
+            "reviewing",
+            "recover",
+            "final_review",
+            "finalize"
+          ]
+        },
+        "outcome": {
+          "type": "null"
+        },
+        "stop_reason": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tenant_id",
+        "source",
+        "external_ref",
+        "related_goal_id",
+        "objective",
+        "target",
+        "size",
+        "state",
+        "outcome",
+        "stop_reason",
+        "budget",
+        "spent",
+        "last_seq",
+        "kill_requested",
+        "projection_source",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "api",
+            "github"
+          ]
+        },
+        "external_ref": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/external_ref"
+        },
+        "related_goal_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "target": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/target"
+        },
+        "size": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/size"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/budget"
+        },
+        "spent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tokens",
+            "agent_turns",
+            "worker_runs",
+            "wall_clock_s"
+          ],
+          "properties": {
+            "tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "agent_turns": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "worker_runs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "wall_clock_s": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "last_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "kill_requested": {
+          "type": "boolean"
+        },
+        "projection_source": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "emergency"
+          ]
+        },
+        "created_at": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "updated_at": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "state": {
+          "const": "finished"
+        },
+        "outcome": {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/outcome"
+        },
+        "stop_reason": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tenant_id",
+        "source",
+        "external_ref",
+        "related_goal_id",
+        "objective",
+        "target",
+        "size",
+        "state",
+        "outcome",
+        "stop_reason",
+        "budget",
+        "spent",
+        "last_seq",
+        "kill_requested",
+        "projection_source",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+        },
+        "tenant_id": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/tenant_id"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "api",
+            "github"
+          ]
+        },
+        "external_ref": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/external_ref"
+        },
+        "related_goal_id": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/goal_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "target": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/target"
+        },
+        "size": {
+          "oneOf": [
+            {
+              "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/size"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/budget"
+        },
+        "spent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tokens",
+            "agent_turns",
+            "worker_runs",
+            "wall_clock_s"
+          ],
+          "properties": {
+            "tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "agent_turns": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "worker_runs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "wall_clock_s": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "last_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "kill_requested": {
+          "type": "boolean"
+        },
+        "projection_source": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "emergency"
+          ]
+        },
+        "created_at": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "updated_at": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/ts"
+        },
+        "state": {
+          "const": "stopped"
+        },
+        "outcome": {
+          "type": "null"
+        },
+        "stop_reason": {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/stop_reason"
+        }
+      }
+    }
+  ]
+}

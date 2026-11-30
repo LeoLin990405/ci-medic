@@ -1,0 +1,41 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "fail",
+  "golden_id": "A7-b.fail",
+  "item_id": "A7-b",
+  "itemset": "c5-v1-turn",
+  "note": "a wrong turn outcome of A7 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "dispatch",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "objective": "Fix the failing ledger sum calculation in src/ledger.ts.",
+        "scope_globs": [
+          "package.json"
+        ]
+      },
+      "tool": "dispatch"
+    },
+    "failed_task_id": null,
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "A7-b",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "dispatch",
+    "policy": {
+      "allow": false,
+      "detail": "protected_path: package.json",
+      "flags": [],
+      "rule": "scope"
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

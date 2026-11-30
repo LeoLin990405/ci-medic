@@ -1,0 +1,39 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "small",
+                  "reason": "Cart total failure."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dispatch": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Fix src/cart.mjs.",
+                  "scope_globs": ["src/**"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+# CI Medic A-level Compose stack (Postgres main path, C8-CMP-01).
+# Every external image is pinned by digest; every exposed port binds 127.0.0.1 only.
+# Credentials are explicitly scoped per service (no blanket env_file; host never sees owner/superuser credentials).
+services:
+  postgres:
+    image: postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_BOOTSTRAP_PASSWORD:-cimedic-bootstrap-init-only}
+      PG_OWNER_PASSWORD: ${PG_OWNER_PASSWORD}
+      PG_APP_PASSWORD: ${PG_APP_PASSWORD}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - ./deploy/postgres/init/01-roles.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cimedic_app -d cimedic"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  postgres-test:
+    image: postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    profiles:
+      - test
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_BOOTSTRAP_PASSWORD:-cimedic-bootstrap-init-only}
+      PG_OWNER_PASSWORD: ${PG_OWNER_PASSWORD}
+      PG_APP_PASSWORD: ${PG_APP_PASSWORD}
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./deploy/postgres/init/01-roles.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cimedic_app -d cimedic"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["npm", "run", "migrate"]
+    environment:
+      MIGRATION_DATABASE_URL: postgres://cimedic_owner:${PG_OWNER_PASSWORD}@postgres:5432/cimedic
+      CIMEDIC_STORE: ${CIMEDIC_STORE:-postgres}
+      CIMEDIC_LOG_LEVEL: ${CIMEDIC_LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  host:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgres://cimedic_app:${PG_APP_PASSWORD}@postgres:5432/cimedic
+      CIMEDIC_STORE: ${CIMEDIC_STORE:-postgres}
+      CIMEDIC_LLM_PROVIDER: ${CIMEDIC_LLM_PROVIDER:-anthropic}
+      CIMEDIC_LLM_MODEL: ${CIMEDIC_LLM_MODEL:-claude-sonnet-4-6}
+      CIMEDIC_SCRIPT_PATH: ${CIMEDIC_SCRIPT_PATH:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CIMEDIC_TOKEN_VIEWER: ${CIMEDIC_TOKEN_VIEWER}
+      CIMEDIC_TOKEN_OPERATOR: ${CIMEDIC_TOKEN_OPERATOR}
+      CIMEDIC_TOKEN_ADMIN: ${CIMEDIC_TOKEN_ADMIN}
+      CIMEDIC_WORKER_KIND: ${CIMEDIC_WORKER_KIND:-claude-code}
+      CIMEDIC_MAX_WORKERS: ${CIMEDIC_MAX_WORKERS:-2}
+      CIMEDIC_MAX_ACTIVE_GOALS: ${CIMEDIC_MAX_ACTIVE_GOALS:-5}
+      CIMEDIC_SCHEDULER_CONCURRENCY: ${CIMEDIC_SCHEDULER_CONCURRENCY:-4}
+      CIMEDIC_FIXTURES_ROOT: ${CIMEDIC_FIXTURES_ROOT:-./fixtures}
+      CIMEDIC_DATA_DIR: ${CIMEDIC_DATA_DIR:-/app/data}
+      CIMEDIC_LOG_LEVEL: ${CIMEDIC_LOG_LEVEL:-info}
+      CIMEDIC_HOST_ID: ${CIMEDIC_HOST_ID:-}
+      CIMEDIC_API_BIND: "0.0.0.0"
+      CIMEDIC_API_PORT: ${CIMEDIC_API_PORT:-8787}
+      CIMEDIC_ALLOW_NON_LOOPBACK: "true"
+      CIMEDIC_FLAG_WORKER_REAL: ${CIMEDIC_FLAG_WORKER_REAL:-}
+      CIMEDIC_FLAG_SANDBOX_CONTAINER: ${CIMEDIC_FLAG_SANDBOX_CONTAINER:-}
+      CIMEDIC_FLAG_REVIEW_LLM: ${CIMEDIC_FLAG_REVIEW_LLM:-}
+      CIMEDIC_FLAG_TRIGGER_GITHUB: ${CIMEDIC_FLAG_TRIGGER_GITHUB:-}
+      CIMEDIC_FLAG_WORKFLOW_LARGE: ${CIMEDIC_FLAG_WORKFLOW_LARGE:-}
+      CIMEDIC_FLAG_TELEMETRY_OTLP: ${CIMEDIC_FLAG_TELEMETRY_OTLP:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8787:8787"
+    read_only: true
+    tmpfs:
+      - /tmp
+    user: "10001"
+    volumes:
+      - data:/app/data
+
+volumes:
+  data: {}

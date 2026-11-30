@@ -1,0 +1,10 @@
+{
+  "name": "cimedic-gate-tools",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@cyclonedx/cyclonedx-npm": "7.0.1",
+    "json-schema-to-typescript": "16.0.0",
+    "license-checker-rseidelsohn": "5.0.1"
+  }
+}

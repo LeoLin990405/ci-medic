@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/worker.output.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "line_no",
+    "stream",
+    "text",
+    "truncated",
+    "tool_signature"
+  ],
+  "properties": {
+    "task_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+    },
+    "line_no": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "stream": {
+      "type": "string",
+      "enum": [
+        "stdout",
+        "stderr"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "x-text": true,
+      "x-max-bytes": 4096
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "tool_signature": {
+      "oneOf": [
+        {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex64"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifact": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+    }
+  }
+}

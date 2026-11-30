@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/operator.kill.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope",
+    "request_id",
+    "kill_id"
+  ],
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "goal",
+        "global"
+      ]
+    },
+    "request_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/request_id"
+    },
+    "kill_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/kill_id"
+    }
+  }
+}

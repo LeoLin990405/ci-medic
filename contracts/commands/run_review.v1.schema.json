@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/commands/run_review.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "mode",
+    "target_task_ids",
+    "plan_version",
+    "base",
+    "head",
+    "diff_artifacts",
+    "scope_globs",
+    "acceptance"
+  ],
+  "properties": {
+    "task_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "step",
+        "final"
+      ]
+    },
+    "target_task_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "base": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/base"
+    },
+    "head": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/hex40"
+    },
+    "diff_artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "scope_globs": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/scope_globs"
+    },
+    "acceptance": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/acceptance"
+    }
+  }
+}

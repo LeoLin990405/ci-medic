@@ -1,0 +1,56 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "small",
+                  "reason": "Dependency mismatch requires editing package.json."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dispatch": [
+      {
+        "attempt": 1,
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Upgrade dependency in package.json.",
+                  "scope_globs": ["package.json"]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "attempt": 2,
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "objective": "Retry upgrading package.json.",
+                  "scope_globs": ["package.json"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

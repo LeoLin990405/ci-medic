@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/decision.v1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "args"
+      ],
+      "properties": {
+        "tool": {
+          "const": "classify"
+        },
+        "args": {
+          "$ref": "#/$defs/classify_args"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "args"
+      ],
+      "properties": {
+        "tool": {
+          "const": "submit_plan"
+        },
+        "args": {
+          "$ref": "#/$defs/submit_plan_args"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "args"
+      ],
+      "properties": {
+        "tool": {
+          "const": "dispatch"
+        },
+        "args": {
+          "$ref": "#/$defs/dispatch_args"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "args"
+      ],
+      "properties": {
+        "tool": {
+          "const": "retry"
+        },
+        "args": {
+          "$ref": "#/$defs/retry_args"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "args"
+      ],
+      "properties": {
+        "tool": {
+          "const": "replan"
+        },
+        "args": {
+          "$ref": "#/$defs/replan_args"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "args"
+      ],
+      "properties": {
+        "tool": {
+          "const": "finish"
+        },
+        "args": {
+          "$ref": "#/$defs/finish_args"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "args"
+      ],
+      "properties": {
+        "tool": {
+          "const": "stop"
+        },
+        "args": {
+          "$ref": "#/$defs/stop_args"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "classify_args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "reason"
+      ],
+      "properties": {
+        "size": {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/size"
+        },
+        "reason": {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 2000
+        }
+      }
+    },
+    "submit_plan_args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps"
+      ],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "objective",
+              "depends_on",
+              "scope_globs",
+              "acceptance"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^s[1-4]$"
+              },
+              "objective": {
+                "type": "string",
+                "x-text": true,
+                "x-max-bytes": 2000
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^s[1-4]$"
+                },
+                "minItems": 0,
+                "maxItems": 3
+              },
+              "scope_globs": {
+                "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/scope_globs"
+              },
+              "acceptance": {
+                "type": "string",
+                "x-text": true,
+                "x-max-bytes": 2000
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 4
+        }
+      }
+    },
+    "dispatch_args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective",
+        "scope_globs"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^s[1-4]$"
+        },
+        "objective": {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 2000
+        },
+        "scope_globs": {
+          "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/scope_globs"
+        }
+      }
+    },
+    "retry_args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "note"
+      ],
+      "properties": {
+        "task_id": {
+          "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/task_id"
+        },
+        "note": {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 2000
+        }
+      }
+    },
+    "replan_args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 2000
+        }
+      }
+    },
+    "finish_args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "summary",
+        "evidence"
+      ],
+      "properties": {
+        "outcome": {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/outcome"
+        },
+        "summary": {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 4000
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/evidence_pointer"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      }
+    },
+    "stop_args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason_code",
+        "summary"
+      ],
+      "properties": {
+        "reason_code": {
+          "$ref": "https://cimedic.local/contracts/enums.schema.json#/$defs/agent_stop_reason"
+        },
+        "summary": {
+          "type": "string",
+          "x-text": true,
+          "x-max-bytes": 4000
+        }
+      }
+    }
+  }
+}

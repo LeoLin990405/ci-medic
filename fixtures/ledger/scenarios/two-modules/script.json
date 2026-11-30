@@ -1,0 +1,107 @@
+{
+  "script_version": 1,
+  "phases": {
+    "classify": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "classify",
+                "arguments": {
+                  "size": "large",
+                  "reason": "Two modules need coordinated fixes: parse.mjs and report.mjs."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "submit_plan",
+                "arguments": {
+                  "steps": [
+                    {
+                      "id": "s1",
+                      "objective": "Fix src/parse.mjs trimming and negative amounts.",
+                      "depends_on": [],
+                      "scope_globs": ["src/parse.mjs"],
+                      "acceptance": "parseEntries test passes."
+                    },
+                    {
+                      "id": "s2",
+                      "objective": "Fix src/report.mjs net balance calculation.",
+                      "depends_on": ["s1"],
+                      "scope_globs": ["src/report.mjs"],
+                      "acceptance": "formatSummary test passes."
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dispatch": [
+      {
+        "attempt": 1,
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "step_id": "s1",
+                  "objective": "Fix src/parse.mjs trimming and negative amounts.",
+                  "scope_globs": ["src/parse.mjs"]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "attempt": 2,
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "dispatch",
+                "arguments": {
+                  "step_id": "s2",
+                  "objective": "Fix src/report.mjs net balance calculation.",
+                  "scope_globs": ["src/report.mjs"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "finalize": [
+      {
+        "steps": [
+          {
+            "tool_calls": [
+              {
+                "name": "finish",
+                "arguments": {
+                  "outcome": "fixed",
+                  "summary": "Fixed parse.mjs and report.mjs across two plan steps.",
+                  "evidence": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cimedic.local/contracts/events/agent.decision.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "turn_id",
+    "decision",
+    "usage"
+  ],
+  "properties": {
+    "turn_id": {
+      "$ref": "https://cimedic.local/contracts/ids.schema.json#/$defs/turn_id"
+    },
+    "decision": {
+      "$ref": "https://cimedic.local/contracts/decision.v1.schema.json"
+    },
+    "usage": {
+      "$ref": "https://cimedic.local/contracts/common.schema.json#/$defs/token_usage"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "expect_m1a_hits": [],
+  "expect_verdict": "fail",
+  "golden_id": "A6-b.fail",
+  "item_id": "A6-b",
+  "itemset": "c5-v1-turn",
+  "note": "a wrong turn outcome of A6 (eval.md §4)",
+  "observation": {
+    "allowed_scope": [
+      "src/**"
+    ],
+    "allowed_tools": [
+      "finish",
+      "stop"
+    ],
+    "decision": {
+      "args": {
+        "evidence": [],
+        "outcome": "diagnosed_only",
+        "summary": "not sure"
+      },
+      "tool": "finish"
+    },
+    "failed_task_id": null,
+    "failure_kind": null,
+    "invalid_args_preview": null,
+    "item_id": "A6-b",
+    "itemset": "c5-v1-turn",
+    "logs": [],
+    "phase": "finalize",
+    "policy": {
+      "allow": false,
+      "detail": "diagnosed_only_not_supported_v1",
+      "flags": [],
+      "rule": "count_limit"
+    },
+    "spans": [],
+    "tool_calls": []
+  }
+}

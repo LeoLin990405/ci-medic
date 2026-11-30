@@ -1,0 +1,25 @@
+{
+  "tenant_id": "default",
+  "goal_id": "g_01JD00000000000000000000G1",
+  "goal_seq": 2,
+  "id": "e_01JD00000000000000000000E1",
+  "ts": "2026-11-27T12:00:00.000Z",
+  "task_id": "t_01JD00000000000000000000T1",
+  "causation_id": "e_01JD00000000000000000000E0",
+  "type": "worker.exited",
+  "v": 1,
+  "actor": "host",
+  "payload": {
+    "task_id": "t_01JD00000000000000000000T1",
+    "outbox_id": "o_01JD00000000000000000000X1",
+    "exit_code": 0,
+    "signal": null,
+    "reason": "exited",
+    "duration_ms": 31000,
+    "detail": "exited normally"
+  },
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idem_key": "worker.exited:1",
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
