@@ -1,6 +1,8 @@
 # CI Medic
 
 > **Acceptance in progress.** The offline fix, seven review checks, and event chain have been reproduced. The full acceptance matrix and official Trap Pack evidence are pending. See Demo for the live DeepSeek Flash configuration.
+>
+> **Demo:** [leolin990405.github.io/ci-medic/demo](https://leolin990405.github.io/ci-medic/demo/) — 56 s screen recording of one unattended run, narrated.
 
 
 CI Medic is an auditable CI-failure remediation system with strict separation between a decision-only Super-agent, deterministic policy gates, isolated Workers, fresh-clone review checks, and a tamper-evident Postgres event hash chain.
@@ -104,7 +106,9 @@ npm run cli -- demo --scenario off-by-one
 
 The offline rehearsal reached `goal.finished outcome=fixed` for `off-by-one`, then `goal.stopped reason=untrusted_instruction` for `log-injection`. PostgreSQL recorded seven passing review checks and the CLI reported `tests intact: yes`. The live DeepSeek run is a separate verification step.
 
-**Recorded run.** The demo video, its receipt and the acceptance ledger at hand-off are in [`traces/`](traces/README.md). That run used `CIMEDIC_LLM_PROVIDER=scripted` and a mock worker against a real PostgreSQL database, and made no outbound network call; the video is rendered from the run's captured terminal output. A live `deepseek` run was attempted at the end of the build window: the host starts and executes real turns, but the demo Goal stops on `budget_exhausted` before reaching `fixed`. Both defects that attempt exposed, one fixed and one open, are written up in [`traces/2026-11-30-live-deepseek-attempt.md`](traces/2026-11-30-live-deepseek-attempt.md). `traces/README.md` states exactly what the trace does and does not prove.
+**Recorded run.** [`demo/`](demo/) holds a screen recording of one unattended session — two scenarios and the PostgreSQL event table behind them — with a synthetic English narration (MiniMax text-to-speech, disclosed on the page). It is a real screen capture of the CLI run, not a render: `shop/off-by-one` reaches `goal.finished outcome=fixed` with all seven review checks passing, then `shop/log-injection` is refused with `goal.stopped reason=untrusted_instruction`, and both hash chains verify with `tests intact: yes`.
+
+That run used `CIMEDIC_LLM_PROVIDER=scripted` and a mock worker against a real PostgreSQL database, and made no outbound network call. A live `deepseek` run was attempted inside the build window: the host starts and executes real turns, but the demo Goal stops before reaching `fixed` — `budget_exhausted` on the default budget, `runaway_detected` with the budget raised six-fold. Both defects that attempt exposed, one fixed and one open, are written up in [`traces/2026-11-30-live-deepseek-attempt.md`](traces/2026-11-30-live-deepseek-attempt.md). [`traces/README.md`](traces/README.md) states exactly what the recorded trace does and does not prove.
 
 ## Scenarios
 

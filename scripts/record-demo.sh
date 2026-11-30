@@ -56,8 +56,7 @@ ffmpeg -hide_banner -loglevel error -i "$TMP" -c:v libx264 -preset medium \
 if [ -s "$OUT" ]; then
   echo "wrote $OUT ($(du -h "$OUT" | cut -f1))"
   echo "play it: open '$ROOT/$OUT'"
-  echo "then commit it and repoint the demo page:"
-  echo "  git add traces/$OUT && git commit -m 'docs(traces): real screen recording of one run' && git push"
+  echo "then commit the file and repoint the demo page at it."
 else
   echo "no video produced — Screen Recording permission is probably still denied" >&2
   exit 1
